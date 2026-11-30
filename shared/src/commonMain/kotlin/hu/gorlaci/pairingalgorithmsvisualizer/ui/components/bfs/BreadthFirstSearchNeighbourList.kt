@@ -30,6 +30,7 @@ fun BreadthFirstSearchNeighbourList(
     val vertices = currentGraph.vertices
 
     val activeVertex = currentGraph.activeVertex
+    val activeNeighbour = currentGraph.activeNeighbour
     val processedVertices = currentGraph.processedVertices
     val visitedNeighbours = currentGraph.visitedNeighbours
 
@@ -42,7 +43,7 @@ fun BreadthFirstSearchNeighbourList(
                     Text(
                         text = vertex.name + ": ",
                         fontSize = 20.sp,
-                        modifier = if (currentGraph.activeVertex == vertex) {
+                        modifier = if (activeVertex == vertex) {
                             Modifier.background(color = LIGHT_ORANGE, shape = RoundedCornerShape(4.dp))
                         } else {
                             Modifier
@@ -56,8 +57,8 @@ fun BreadthFirstSearchNeighbourList(
                                     (vertex == activeVertex && neighbour in visitedNeighbours),
                             backwardSlash = false,
                             fontSize = 20.sp,
-                            modifier = if (currentGraph.activeVertex == vertex &&
-                                neighbour == currentGraph.activeNeighbour
+                            modifier = if (activeVertex == vertex &&
+                                neighbour == activeNeighbour
                             ) {
                                 Modifier.background(color = LIGHT_YELLOW, shape = RoundedCornerShape(4.dp))
                             } else {

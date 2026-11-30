@@ -2,17 +2,17 @@ package hu.gorlaci.pairingalgorithmsvisualizer.screens.bfs.quiz
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import hu.gorlaci.pairingalgorithmsvisualizer.data.GraphStorage
 import hu.gorlaci.pairingalgorithmsvisualizer.ui.components.DistinctionDialog
 import hu.gorlaci.pairingalgorithmsvisualizer.ui.components.SimpleStepSelector
 import hu.gorlaci.pairingalgorithmsvisualizer.ui.components.algorithmrunningscreen.AlgorithmRunningScreen
-import hu.gorlaci.pairingalgorithmsvisualizer.ui.components.bfs.BreadthFirstSearchQuizDescription
-import hu.gorlaci.pairingalgorithmsvisualizer.ui.components.bfs.BreadthFirstSearchQuizVertexTable
-import hu.gorlaci.pairingalgorithmsvisualizer.ui.components.bfs.BreadthFirstSearchScreenContent
+import hu.gorlaci.pairingalgorithmsvisualizer.ui.components.bfs.*
 import hu.gorlaci.pairingalgorithmsvisualizer.ui.components.legend.OpenableLegend
 import hu.gorlaci.pairingalgorithmsvisualizer.ui.components.legend.SearchLegend
 import org.jetbrains.compose.resources.stringResource
@@ -28,6 +28,7 @@ fun BreadthFirstSearchQuizScreen(
     val viewModel = viewModel { BreadthFirstSearchQuizScreenViewModel(graphStorage) }
 
     val showDialog by viewModel.showDialog
+    val inSetup by viewModel.inSetup
 
     if (showDialog) {
         DistinctionDialog(
@@ -62,6 +63,19 @@ fun BreadthFirstSearchQuizScreen(
                 viewModel = viewModel,
                 modifier = Modifier,
             )
+        },
+        controls = {
+            if (inSetup) {
+                BreadthFirstSearchDataStructureSwitch(
+                    viewModel = viewModel,
+                    modifier = Modifier.padding(10.dp),
+                )
+            } else {
+                BreadthFirstSearchDisplayModeSwitch(
+                    viewModel = viewModel,
+                    modifier = Modifier.padding(10.dp),
+                )
+            }
         },
     ) {
         BreadthFirstSearchScreenContent(

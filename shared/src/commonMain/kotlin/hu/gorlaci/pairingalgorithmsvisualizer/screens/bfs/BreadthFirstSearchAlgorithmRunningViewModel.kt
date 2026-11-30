@@ -11,7 +11,6 @@ import hu.gorlaci.pairingalgorithmsvisualizer.model.bfs.quiz.NeighbourStatus
 import hu.gorlaci.pairingalgorithmsvisualizer.model.bfs.toBreadthFirstSearchGraph
 import hu.gorlaci.pairingalgorithmsvisualizer.model.quiz.StepType
 import hu.gorlaci.pairingalgorithmsvisualizer.ui.LIGHT_PINK
-import hu.gorlaci.pairingalgorithmsvisualizer.ui.LIGHT_PURPLE
 import hu.gorlaci.pairingalgorithmsvisualizer.ui.components.algorithmrunningscreen.AlgorithmRunningViewModel
 
 open class BreadthFirstSearchAlgorithmRunningViewModel(
@@ -42,9 +41,9 @@ open class BreadthFirstSearchAlgorithmRunningViewModel(
         bfsSteps.value.map { it.first.toGraphicalGraph(it.second) }
     }
 
-    val currentGraph = derivedStateOf {
-        bfsSteps.value[step.value].first
-    }
+    val currentGraph = mutableStateOf(
+        bfsSteps.value[step.value].first,
+    )
 
     val tree = mutableStateOf(
         bfsSteps.value[step.value].third.toGraphicalGraph(),
@@ -73,6 +72,8 @@ open class BreadthFirstSearchAlgorithmRunningViewModel(
 
         graphicalGraph.value = steps.value[0]
 
+        currentGraph.value = bfsSteps.value[0].first
+
         inSetup.value = true
     }
 
@@ -95,21 +96,34 @@ open class BreadthFirstSearchAlgorithmRunningViewModel(
         inSetup.value = false
     }
 
-    override val selectedVertexColor = LIGHT_PURPLE
+    override val selectedVertexColor = LIGHT_PINK
 
     override fun setGraphicalGraph() {
         super.setGraphicalGraph()
         tree.value = bfsSteps.value[step.value].third.toGraphicalGraph()
+        currentGraph.value = bfsSteps.value[step.value].first
 
         val currentStep = bfsSteps.value[step.value].second
         if (currentStep is BreadthFirstSearchStepType.NeighbourEvaluated &&
             currentStep.neighbourStatus == NeighbourStatus.ADDED
         ) {
-            tree.value = tree.value.addEdge(currentStep.vertex, currentStep.neighbour)
+            tree.value = tree.value
+                .addEdge(
+                    currentStep.vertex,
+                    currentStep.neighbour,
+                    selected = true,
+                )
             graphicalGraph.value = graphicalGraph.value
                 .changeVertex(
                     currentStep.neighbour,
-                    innerColor = LIGHT_PINK,
+                    highlight = graphicalGraph.value.graphicalVertices.first {
+                        it.name == currentStep.neighbour.name
+                    }.highlight.drop(1),
+                )
+                .changeEdge(
+                    currentStep.vertex,
+                    currentStep.neighbour,
+                    selected = true,
                 )
         }
     }

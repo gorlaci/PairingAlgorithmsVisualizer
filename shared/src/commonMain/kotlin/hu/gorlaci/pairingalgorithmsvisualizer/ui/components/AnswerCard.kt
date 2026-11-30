@@ -61,6 +61,7 @@ fun AnswerCard(
                     Button(
                         onClick = onRetry,
                         modifier = Modifier.padding(10.dp),
+                        enabled = !(showCorrectAnswer.value),
                     ) {
                         Text(text = "Újra")
                     }

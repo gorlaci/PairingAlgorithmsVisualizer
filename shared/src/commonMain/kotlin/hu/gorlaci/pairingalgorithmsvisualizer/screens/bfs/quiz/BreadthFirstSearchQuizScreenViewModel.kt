@@ -10,7 +10,6 @@ import hu.gorlaci.pairingalgorithmsvisualizer.model.bfs.quiz.NeighbourStatus
 import hu.gorlaci.pairingalgorithmsvisualizer.model.geometry.Vector2D
 import hu.gorlaci.pairingalgorithmsvisualizer.model.quiz.Answer
 import hu.gorlaci.pairingalgorithmsvisualizer.screens.bfs.BreadthFirstSearchAlgorithmRunningViewModel
-import hu.gorlaci.pairingalgorithmsvisualizer.ui.GRAY
 import hu.gorlaci.pairingalgorithmsvisualizer.ui.LIGHT_ORANGE
 import hu.gorlaci.pairingalgorithmsvisualizer.util.withArticle
 import hu.gorlaci.pairingalgorithmsvisualizer.util.withCapitalArticle
@@ -32,6 +31,7 @@ class BreadthFirstSearchQuizScreenViewModel(
     override fun setGraphicalGraph() {
         graphicalGraph.value = steps.value[step.value]
         tree.value = bfsSteps.value[step.value].third.toGraphicalGraph()
+        currentGraph.value = bfsSteps.value[step.value].first
     }
 
     fun onTableDistanceChanged(
@@ -87,12 +87,18 @@ class BreadthFirstSearchQuizScreenViewModel(
         when (val possibleQuestion = graphicalGraph.value.stepType) {
             is BreadthFirstSearchStepType.SelectedVertex -> {
                 questionMode.value = QuestionMode.SELECT_VERTEX
+                val newHighlight = graphicalGraph.value.graphicalVertices.first {
+                    it.name == possibleQuestion.vertex.name
+                }.highlight.dropLast(1)
                 graphicalGraph.value =
                     graphicalGraph.value.changeVertex(
                         possibleQuestion.vertex,
-                        highlight = listOf(GRAY),
+                        highlight = newHighlight,
                     )
-                tree.value = tree.value.changeVertex(possibleQuestion.vertex, highlight = listOf(GRAY))
+                tree.value = tree.value.changeVertex(possibleQuestion.vertex, highlight = newHighlight)
+                currentGraph.value = currentGraph.value.apply {
+                    this.activeVertex = null
+                }
             }
 
             is BreadthFirstSearchStepType.NeighbourEvaluated -> {
@@ -100,6 +106,12 @@ class BreadthFirstSearchQuizScreenViewModel(
                 if (possibleQuestion.neighbourStatus == NeighbourStatus.ADDED) {
                     graphicalGraph.value = graphicalGraph.value
                         .changeVertex(possibleQuestion.vertex, innerColor = Color.White)
+                        .changeVertex(
+                            possibleQuestion.neighbour,
+                            highlight = graphicalGraph.value.graphicalVertices.first {
+                                it.name == possibleQuestion.neighbour.name
+                            }.highlight.drop(1),
+                        )
                     tree.value = tree.value
                         .removeVertex(possibleQuestion.neighbour)
                 }
@@ -108,8 +120,17 @@ class BreadthFirstSearchQuizScreenViewModel(
             is BreadthFirstSearchStepType.SelectedNeighbour -> {
                 questionMode.value = QuestionMode.SELECT_NEIGHBOUR
                 graphicalGraph.value = graphicalGraph.value
-                    .changeVertex(possibleQuestion.neighbour, highlight = emptyList())
+                    .changeVertex(
+                        possibleQuestion.neighbour,
+                        highlight = graphicalGraph.value.graphicalVertices.first {
+                            it.name ==
+                                possibleQuestion.neighbour.name
+                        }.highlight.dropLast(1),
+                    )
                     .changeEdge(possibleQuestion.vertex, possibleQuestion.neighbour, highlight = Color.Transparent)
+                currentGraph.value = currentGraph.value.apply {
+                    this.activeNeighbour = null
+                }
             }
 
             is BreadthFirstSearchStepType.FillTable -> {
@@ -159,6 +180,9 @@ class BreadthFirstSearchQuizScreenViewModel(
                 Answer.Incorrect("A következő csúcs: ${question.vertex.name}")
             }
         graphicalGraph.value = graphicalGraph.value.changeVertex(question.vertex, highlight = listOf(LIGHT_ORANGE))
+        currentGraph.value = currentGraph.value.apply {
+            this.activeVertex = this.vertices.find { it.id == question.vertex.id }
+        }
         showAnswer()
     }
 
@@ -200,6 +224,19 @@ class BreadthFirstSearchQuizScreenViewModel(
                 .addEdge(
                     question.vertex,
                     question.neighbour,
+                    selected = true,
+                )
+            graphicalGraph.value = graphicalGraph.value
+                .changeEdge(
+                    question.vertex,
+                    question.neighbour,
+                    selected = true,
+                )
+                .changeVertex(
+                    question.neighbour,
+                    highlight = graphicalGraph.value.graphicalVertices.first {
+                        it.name == question.neighbour.name
+                    }.highlight.drop(1),
                 )
         }
         showAnswer()
@@ -241,7 +278,9 @@ class BreadthFirstSearchQuizScreenViewModel(
         ) {
             lastAnswer.value =
                 Answer.Incorrect(
-                    "${withCapitalArticle(question.neighbour.name)} csúcs távolsága ${question.neighbour.distance}.",
+                    "${withCapitalArticle(
+                        question.neighbour.name,
+                    )} csúcs távolsága ${question.neighbour.distance ?: "∞"}.",
                 )
             showAnswer()
             return

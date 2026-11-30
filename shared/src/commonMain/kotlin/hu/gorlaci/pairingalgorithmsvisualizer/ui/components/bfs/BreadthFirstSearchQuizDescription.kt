@@ -6,6 +6,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import hu.gorlaci.pairingalgorithmsvisualizer.model.bfs.quiz.NeighbourStatus
@@ -83,6 +84,7 @@ fun BreadthFirstSearchQuizDescription(
                 ) {
                     Column(
                         modifier = Modifier.padding(10.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
                         QuestionText(
                             text = "Töltsd ki a táblázat megfelelő oszlopát!",

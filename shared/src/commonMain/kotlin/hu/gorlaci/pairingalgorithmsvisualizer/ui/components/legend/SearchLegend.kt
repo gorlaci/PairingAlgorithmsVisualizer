@@ -2,8 +2,12 @@ package hu.gorlaci.pairingalgorithmsvisualizer.ui.components.legend
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import hu.gorlaci.pairingalgorithmsvisualizer.model.geometry.Vector2D
-import hu.gorlaci.pairingalgorithmsvisualizer.ui.*
+import hu.gorlaci.pairingalgorithmsvisualizer.ui.LIGHT_ORANGE
+import hu.gorlaci.pairingalgorithmsvisualizer.ui.LIGHT_PINK
+import hu.gorlaci.pairingalgorithmsvisualizer.ui.LIGHT_YELLOW
+import hu.gorlaci.pairingalgorithmsvisualizer.ui.PINK
 import hu.gorlaci.pairingalgorithmsvisualizer.ui.model.GraphicalEdge
 import hu.gorlaci.pairingalgorithmsvisualizer.ui.model.GraphicalVertex
 
@@ -27,10 +31,7 @@ fun SearchLegend(modifier: Modifier) {
             selected = true,
         ),
         "Gyökér csúcs" to GraphicalVertex(
-            innerColor = LIGHT_PURPLE,
-        ),
-        "Befejezett gyökér csúcs" to GraphicalVertex(
-            innerColor = PURPLE,
+            highlight = listOf(Color.Black),
         ),
         "Bejárt csúcs" to GraphicalVertex(
             innerColor = LIGHT_PINK,

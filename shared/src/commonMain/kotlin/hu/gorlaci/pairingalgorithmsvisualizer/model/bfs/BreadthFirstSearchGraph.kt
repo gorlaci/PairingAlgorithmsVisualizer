@@ -9,7 +9,10 @@ import hu.gorlaci.pairingalgorithmsvisualizer.model.bfs.quiz.BreadthFirstSearchS
 import hu.gorlaci.pairingalgorithmsvisualizer.model.bfs.quiz.NeighbourStatus
 import hu.gorlaci.pairingalgorithmsvisualizer.model.geometry.Vector2D
 import hu.gorlaci.pairingalgorithmsvisualizer.model.quiz.StepType
-import hu.gorlaci.pairingalgorithmsvisualizer.ui.*
+import hu.gorlaci.pairingalgorithmsvisualizer.ui.LIGHT_ORANGE
+import hu.gorlaci.pairingalgorithmsvisualizer.ui.LIGHT_PINK
+import hu.gorlaci.pairingalgorithmsvisualizer.ui.LIGHT_YELLOW
+import hu.gorlaci.pairingalgorithmsvisualizer.ui.PINK
 import hu.gorlaci.pairingalgorithmsvisualizer.ui.model.GraphicalEdge
 import hu.gorlaci.pairingalgorithmsvisualizer.ui.model.GraphicalGraph
 import hu.gorlaci.pairingalgorithmsvisualizer.ui.model.GraphicalVertex
@@ -387,7 +390,7 @@ class BreadthFirstSearchGraph(
                 }
             }
             activeVertex?.let { vertex ->
-                saveStep("Haladjunk végig a csúcsokon")
+                saveStep("Olvassuk végig ${withArticle(vertex.name)} csúcs sorát")
                 vertices.forEach { potentialNeighbour ->
                     activeNeighbour = potentialNeighbour
 
@@ -395,7 +398,9 @@ class BreadthFirstSearchGraph(
                     if (potentialNeighbour !in vertex.neighbours) {
                         saveStep(
                             BreadthFirstSearchStepType.Nothing(
-                                "A ${potentialNeighbour.name} csúcs nem szomszédja a ${vertex.name} csúcsnak",
+                                "${withCapitalArticle(
+                                    potentialNeighbour.name,
+                                )} csúcs nem szomszédja ${withArticle(vertex.name)} csúcsnak",
                             ),
                         )
                     } else {
@@ -451,7 +456,7 @@ class BreadthFirstSearchGraph(
                     }
                 }
                 activeNeighbour = null
-                saveStep("Megvizsgáltuk az összes csúcsot")
+                saveStep("Végigolvastuk a sort")
 
                 processedVertices.add(vertex)
 
@@ -474,29 +479,24 @@ class BreadthFirstSearchGraph(
             GraphicalVertex(
                 position = coordinates,
                 name = vertex.name,
-                highlight = when (vertex) {
-                    activeVertex -> listOf(LIGHT_ORANGE)
-                    activeNeighbour -> listOf(LIGHT_YELLOW)
-                    else -> emptyList()
-                },
+                highlight =
+                    if ((
+                            vertex in processedVertices || vertex in queue || vertex == activeVertex ||
+                                vertex == startingVertex
+                            ) && vertex.parent == null
+                    ) {
+                        listOf(Color.Black)
+                    } else {
+                        emptyList()
+                    } + when (vertex) {
+                        activeVertex -> listOf(LIGHT_ORANGE)
+                        activeNeighbour -> listOf(LIGHT_YELLOW)
+                        else -> emptyList()
+                    },
                 highlightType = HighlightType.CIRCLE,
                 innerColor = when (vertex) {
-                    in processedVertices -> {
-                        if (vertex.parent == null) {
-                            PURPLE
-                        } else {
-                            PINK
-                        }
-                    }
-
-                    in queue, activeVertex, startingVertex -> {
-                        if (vertex.parent == null) {
-                            LIGHT_PURPLE
-                        } else {
-                            LIGHT_PINK
-                        }
-                    }
-
+                    in processedVertices -> PINK
+                    in queue, activeVertex, startingVertex -> LIGHT_PINK
                     else -> Color.White
                 },
             )
