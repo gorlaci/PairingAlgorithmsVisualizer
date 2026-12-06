@@ -4,9 +4,9 @@ import hu.gorlaci.pairingalgorithmsvisualizer.model.geometry.Vector2D
 
 abstract class BipartiteGraph<VertexType : Vertex, EdgeType : Edge<VertexType>>(
     name: String,
-    vertices: MutableSet<VertexType> = mutableSetOf(),
-    edges: MutableSet<EdgeType> = mutableSetOf(),
-    idCoordinatesMap: MutableMap<String, Vector2D> = mutableMapOf(),
+    vertices: Set<VertexType> = setOf(),
+    edges: Set<EdgeType> = setOf(),
+    idCoordinatesMap: Map<String, Vector2D> = mapOf(),
     newEdge: (VertexType, VertexType) -> EdgeType,
 ) : Graph<VertexType, EdgeType>(
     name,
@@ -16,15 +16,31 @@ abstract class BipartiteGraph<VertexType : Vertex, EdgeType : Edge<VertexType>>(
     newEdge,
 ) {
 
-    val class1 = mutableSetOf<VertexType>()
-    val class2 = mutableSetOf<VertexType>()
+    val class1: MutableSet<VertexType>
+        get() {
+            if (_class1.isEmpty()) {
+                createClasses()
+            }
+            return _class1
+        }
 
-    fun createClasses() {
+    val class2: MutableSet<VertexType>
+        get() {
+            if (_class2.isEmpty()) {
+                createClasses()
+            }
+            return _class2
+        }
+    private val _class1: MutableSet<VertexType> = mutableSetOf()
+
+    private val _class2: MutableSet<VertexType> = mutableSetOf()
+
+    private fun createClasses() {
         val unvisited = vertices.toMutableSet()
         while (unvisited.isNotEmpty()) {
             val vertex = unvisited.first()
             unvisited.remove(vertex)
-            createClassesRecursive(vertex, class1, class2, unvisited)
+            createClassesRecursive(vertex, _class1, _class2, unvisited)
         }
     }
 

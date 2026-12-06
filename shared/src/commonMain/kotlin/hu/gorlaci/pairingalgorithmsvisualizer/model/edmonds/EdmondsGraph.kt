@@ -15,9 +15,9 @@ import hu.gorlaci.pairingalgorithmsvisualizer.ui.model.GraphicalVertex
 import hu.gorlaci.pairingalgorithmsvisualizer.ui.model.HighlightType
 
 class EdmondsGraph(
-    vertices: MutableSet<EdmondsVertex> = mutableSetOf(),
-    edges: MutableSet<EdmondsEdge> = mutableSetOf(),
-    idCoordinatesMap: MutableMap<String, Vector2D> = mutableMapOf(),
+    override val vertices: MutableSet<EdmondsVertex> = mutableSetOf(),
+    override val edges: MutableSet<EdmondsEdge> = mutableSetOf(),
+    idCoordinatesMap: Map<String, Vector2D> = mapOf(),
     name: String = "",
     private var activeEdge: EdmondsEdge? = null,
     private val augmentingPathEdges: MutableSet<EdmondsEdge> = mutableSetOf(),

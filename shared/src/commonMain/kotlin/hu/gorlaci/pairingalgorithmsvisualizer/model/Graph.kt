@@ -5,12 +5,14 @@ import hu.gorlaci.pairingalgorithmsvisualizer.model.quiz.StepType
 import hu.gorlaci.pairingalgorithmsvisualizer.ui.model.GraphicalEdge
 import hu.gorlaci.pairingalgorithmsvisualizer.ui.model.GraphicalGraph
 import hu.gorlaci.pairingalgorithmsvisualizer.ui.model.GraphicalVertex
+import kotlin.math.sqrt
+import kotlin.random.Random
 
 open class Graph<VertexType : Vertex, EdgeType : Edge<VertexType>>(
     var name: String = "",
-    open val vertices: MutableSet<VertexType> = mutableSetOf(),
-    open val edges: MutableSet<EdgeType> = mutableSetOf(),
-    val idCoordinatesMap: MutableMap<String, Vector2D> = mutableMapOf(),
+    open val vertices: Set<VertexType> = setOf(),
+    open val edges: Set<EdgeType> = setOf(),
+    open val idCoordinatesMap: Map<String, Vector2D> = mapOf(),
     private val newEdge: (VertexType, VertexType) -> EdgeType,
     val directed: Boolean = false,
 ) {
@@ -76,7 +78,7 @@ open class Graph<VertexType : Vertex, EdgeType : Edge<VertexType>>(
         )
     }
 
-    fun getVertexByCoordinates(position: Vector2D): VertexType? = vertices.lastOrNull { vertex ->
+    fun getVertexByPosition(position: Vector2D): VertexType? = vertices.lastOrNull { vertex ->
         val coordinates = getVertexCoordinates(vertex)
         position.distanceTo(coordinates) <= 20.0
     }
@@ -84,19 +86,23 @@ open class Graph<VertexType : Vertex, EdgeType : Edge<VertexType>>(
     fun addEdge(
         fromId: String,
         toId: String,
-    ) {
-        val fromVertex = vertices.find { it.name == fromId } ?: return
-        val toVertex = vertices.find { it.name == toId } ?: return
-        addEdge(fromVertex, toVertex)
+    ): Graph<VertexType, EdgeType> {
+        val fromVertex = vertices.find { it.name == fromId } ?: return this
+        val toVertex = vertices.find { it.name == toId } ?: return this
+        return addEdge(fromVertex, toVertex)
     }
 
     fun addEdge(
         fromVertex: VertexType,
         toVertex: VertexType,
-    ) {
-        val newEdge = newEdge(fromVertex, toVertex)
-        edges.add(newEdge)
-    }
+    ): Graph<VertexType, EdgeType> = Graph(
+        name = name,
+        vertices = vertices,
+        edges = edges + newEdge(fromVertex, toVertex),
+        idCoordinatesMap = idCoordinatesMap,
+        newEdge = newEdge,
+        directed = directed,
+    )
 
     open fun getNeighbours(vertex: Vertex): Set<VertexType> {
         val neighbours = mutableSetOf<VertexType>()
@@ -117,6 +123,97 @@ open class Graph<VertexType : Vertex, EdgeType : Edge<VertexType>>(
             name = name,
             newEdge = { from, to -> Edge(from, to) },
             directed = directed,
+        )
+    }
+
+    open fun copy(
+        name: String = this.name,
+        vertices: Set<VertexType> = this.vertices,
+        edges: Set<EdgeType> = this.edges,
+        idCoordinatesMap: Map<String, Vector2D> = this.idCoordinatesMap,
+        newEdge: (VertexType, VertexType) -> EdgeType = this.newEdge,
+        directed: Boolean = this.directed,
+    ): Graph<VertexType, EdgeType> = Graph(
+        name = name,
+        vertices = vertices,
+        edges = edges,
+        idCoordinatesMap = idCoordinatesMap,
+        newEdge = newEdge,
+        directed = directed,
+    )
+
+    fun balanceCoordinates(
+        frameWidth: Double = 700.0,
+        frameHeight: Double = 500.0,
+        iterations: Int = 100,
+    ): Graph<VertexType, EdgeType> {
+        // Fruchterman-Reingold algorithm
+
+        var temperature = frameWidth / 10
+        val cool = { t: Double -> t * 0.95 }
+
+        val area = frameWidth * frameHeight
+        val pos = vertices.associateWith {
+            idCoordinatesMap[it.name] ?: Vector2D(
+                x = (Random.nextDouble() - 0.5) * frameWidth,
+                y = (Random.nextDouble() - 0.5) * frameHeight,
+            )
+        }.toMutableMap()
+        val k = sqrt(area / vertices.size)
+        val fa = { x: Double -> x * x / k }
+        val fr = { x: Double -> k * k / x }
+
+        repeat(iterations) {
+            val disp = vertices.associateWith { Vector2D(0.0, 0.0) }.toMutableMap()
+            for (v in vertices) {
+                for (u in vertices) {
+                    if (v != u) {
+                        val delta = pos[v]!! - pos[u]!!
+                        disp[v] = disp[v]!! + delta / delta.length() * fr(delta.length())
+                    }
+                }
+            }
+
+            for (edge in edges) {
+                val v = edge.fromVertex
+                val u = edge.toVertex
+                val delta = pos[v]!! - pos[u]!!
+                disp[v] = disp[v]!! - delta / delta.length() * fa(delta.length())
+                disp[u] = disp[u]!! + delta / delta.length() * fa(delta.length())
+            }
+
+            for (v in vertices) {
+                pos[v] = pos[v]!! + disp[v]!! / disp[v]!!.length() * minOf(disp[v]!!.length(), temperature)
+                pos[v] = pos[v]!!.limit(
+                    minX = -frameWidth / 2,
+                    maxX = frameWidth / 2,
+                    minY = -frameHeight / 2,
+                    maxY = frameHeight / 2,
+                )
+            }
+            temperature = cool(temperature)
+        }
+        // Fruchterman-Reingold end
+
+        return copy(idCoordinatesMap = pos.mapKeys { it.key.name })
+    }
+
+    fun toUndirectedOrNull(): Graph<VertexType, EdgeType>? {
+        if (!directed) {
+            return this
+        }
+        if (edges.any { edge ->
+                edges.none { mirrored ->
+                    mirrored.fromVertex == edge.toVertex &&
+                        mirrored.toVertex == edge.fromVertex
+                }
+            }
+        ) {
+            return null
+        }
+        return this.copy(
+            edges = edges.filter { edge -> edge.fromVertex.name <= edge.toVertex.name }.toSet(),
+            directed = false,
         )
     }
 }

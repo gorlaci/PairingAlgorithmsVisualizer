@@ -104,7 +104,7 @@ class MatrixBipartiteWeightedGraphMakerViewmodel(
         val graph = EgervaryGraph(
             name = name.value,
             vertices = vertices,
-            idCoordinateMap = coordinateMap,
+            idCoordinatesMap = coordinateMap,
         )
 
         for (i in 0..<rows.value) {

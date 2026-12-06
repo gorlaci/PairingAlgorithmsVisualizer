@@ -152,7 +152,7 @@ class EdmondsQuizScreenViewmodel(
         ) {
             val graph = currentGraph.value
 
-            val clickedVertex = graph.getVertexByCoordinates(position)
+            val clickedVertex = graph.getVertexByPosition(position)
             if (clickedVertex != null) {
                 if (markedVertices.value.lastOrNull() == clickedVertex) {
                     markedVertices.value = markedVertices.value.dropLast(1)

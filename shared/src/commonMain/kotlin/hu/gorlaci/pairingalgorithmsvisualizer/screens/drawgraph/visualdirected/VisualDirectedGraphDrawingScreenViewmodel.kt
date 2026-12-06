@@ -1,5 +1,6 @@
 package hu.gorlaci.pairingalgorithmsvisualizer.screens.drawgraph.visualdirected
 
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import hu.gorlaci.pairingalgorithmsvisualizer.data.GraphStorage
@@ -16,12 +17,14 @@ class VisualDirectedGraphDrawingScreenViewmodel(
         private const val DEFAULT_GRAPH_NAME = "Saját Gráf"
     }
 
-    private var graph = Graph.getEmpty(
-        DEFAULT_GRAPH_NAME,
-        directed = true,
+    private val graph = mutableStateOf(
+        Graph.getEmpty(
+            DEFAULT_GRAPH_NAME,
+            directed = true,
+        ),
     )
 
-    val graphicalGraph = mutableStateOf(graph.toGraphicalGraph())
+    val graphicalGraph = mutableStateOf(graph.value.toGraphicalGraph())
 
     private var nextID = "A"
 
@@ -37,10 +40,15 @@ class VisualDirectedGraphDrawingScreenViewmodel(
     }
 
     private fun addVertex(position: Vector2D) {
-        graph.vertices.add(Vertex(nextID))
-        graph.idCoordinatesMap[nextID] = position
+        val newVertices = graph.value.vertices + Vertex(nextID)
+        val newIdCoordinatesMap = graph.value.idCoordinatesMap.toMutableMap()
+        newIdCoordinatesMap[nextID] = position
         increaseID(nextID.length - 1)
-        graphicalGraph.value = graph.toGraphicalGraph()
+        graph.value = graph.value.copy(
+            vertices = newVertices,
+            idCoordinatesMap = newIdCoordinatesMap,
+        )
+        graphicalGraph.value = graph.value.toGraphicalGraph()
     }
 
     val drawMode = mutableStateOf(DrawMode.VERTEX)
@@ -55,13 +63,13 @@ class VisualDirectedGraphDrawingScreenViewmodel(
     fun onTap(position: Vector2D) {
         when (drawMode.value) {
             DrawMode.VERTEX -> {
-                if (graph.getVertexByCoordinates(position) == null) {
+                if (graph.value.getVertexByPosition(position) == null) {
                     addVertex(position)
                 }
             }
 
             DrawMode.EDGE -> {
-                val clickedVertex = graph.getVertexByCoordinates(position)
+                val clickedVertex = graph.value.getVertexByPosition(position)
                 if (clickedVertex != null) {
                     if (firstVertexForEdge == null) {
                         firstVertexForEdge = clickedVertex
@@ -69,18 +77,20 @@ class VisualDirectedGraphDrawingScreenViewmodel(
                             graphicalGraph.value.changeVertex(clickedVertex, innerColor = LIGHT_ORANGE)
                     } else {
                         if (firstVertexForEdge != clickedVertex) {
-                            val clickedEdge = graph.edges.find {
+                            val clickedEdge = graph.value.edges.find {
                                 it.fromVertex == firstVertexForEdge && it.toVertex == clickedVertex
                             }
 
                             if (clickedEdge != null) {
-                                graph.edges.remove(clickedEdge)
+                                graph.value = graph.value.copy(
+                                    edges = graph.value.edges - clickedEdge,
+                                )
                             } else {
-                                graph.addEdge(firstVertexForEdge!!.name, clickedVertex.name)
+                                graph.value = graph.value.addEdge(firstVertexForEdge!!.name, clickedVertex.name)
                             }
                         }
                         firstVertexForEdge = null
-                        graphicalGraph.value = graph.toGraphicalGraph()
+                        graphicalGraph.value = graph.value.toGraphicalGraph()
                     }
                 }
             }
@@ -90,16 +100,20 @@ class VisualDirectedGraphDrawingScreenViewmodel(
     var draggedVertex: Vertex? = null
 
     fun onDragStart(position: Vector2D) {
-        draggedVertex = graph.getVertexByCoordinates(position)
+        draggedVertex = graph.value.getVertexByPosition(position)
         firstVertexForEdge = null
     }
 
     fun onDrag(delta: Vector2D) {
         draggedVertex?.let { vertex ->
-            val originalCoordinates = graph.idCoordinatesMap[vertex.id[0]] ?: Vector2D(0.0, 0.0)
-            graph.idCoordinatesMap[vertex.id[0]] =
-                originalCoordinates + delta
-            graphicalGraph.value = graph.toGraphicalGraph()
+            val originalCoordinates = graph.value.idCoordinatesMap[vertex.id[0]] ?: Vector2D(0.0, 0.0)
+            val newIdCoordinatesMap = graph.value.idCoordinatesMap.toMutableMap().apply {
+                this[vertex.id[0]] = originalCoordinates + delta
+            }
+            graph.value = graph.value.copy(
+                idCoordinatesMap = newIdCoordinatesMap,
+            )
+            graphicalGraph.value = graph.value.toGraphicalGraph()
         }
     }
 
@@ -110,28 +124,26 @@ class VisualDirectedGraphDrawingScreenViewmodel(
     val graphs = graphStorage.getAllGraphs()
 
     fun saveGraph() {
-        if (graph.vertices.isEmpty() || graph.vertices.isEmpty()) {
+        if (graph.value.vertices.isEmpty() || graph.value.vertices.isEmpty()) {
             return
         }
 
-        if (graphs.value.contains(graph)) {
+        if (graphs.value.contains(graph.value)) {
             return
         }
-        graphStorage.addGraph(graph)
-        graph = Graph.getEmpty(
+        graphStorage.addGraph(graph.value)
+        graph.value = Graph.getEmpty(
             DEFAULT_GRAPH_NAME,
             directed = true,
         )
-        graphicalGraph.value = graph.toGraphicalGraph()
-        graphName.value = DEFAULT_GRAPH_NAME
+        graphicalGraph.value = graph.value.toGraphicalGraph()
         nextID = "A"
     }
 
-    val graphName = mutableStateOf(DEFAULT_GRAPH_NAME)
+    val graphName = derivedStateOf { graph.value.name }
 
     fun onNameChange(newName: String) {
-        graphName.value = newName
-        graph.name = newName
+        graph.value = graph.value.copy(name = newName)
     }
 }
 

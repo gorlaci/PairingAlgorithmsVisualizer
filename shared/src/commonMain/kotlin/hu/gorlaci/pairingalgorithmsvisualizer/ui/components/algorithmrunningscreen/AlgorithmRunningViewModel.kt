@@ -127,7 +127,7 @@ abstract class AlgorithmRunningViewModel<
         if (!inSetup.value) return
 
         val graph = selectedGraph.value
-        val clickedVertex = graph.getVertexByCoordinates(position) ?: return
+        val clickedVertex = graph.getVertexByPosition(position) ?: return
 
         selectedVertex?.let {
             graphicalGraph.value = graphicalGraph.value.changeVertex(

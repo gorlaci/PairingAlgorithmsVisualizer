@@ -10,15 +10,29 @@ interface GraphStorage {
 
     fun getAllGraphs(vararg startIndexes: Int): State<List<Graph<out Vertex, out Edge<out Vertex>>>>
 
-    fun addGraph(graph: Graph<out Vertex, out Edge<out Vertex>>) {
+    private fun centerGraph(graph: Graph<out Vertex, out Edge<out Vertex>>): Graph<out Vertex, out Edge<out Vertex>> {
         val center =
             graph.vertices.map { graph.getVertexCoordinates(it) }.reduce { acc, vector -> acc + vector } /
                 graph.vertices.size.toDouble()
 
-        graph.idCoordinatesMap.entries.forEach {
-            graph.idCoordinatesMap[it.key] = it.value - center
-        }
+        val newIdCoordinatesMap = graph.idCoordinatesMap.mapValues { it.value - center }
 
-        storeGraph(graph)
+        return graph.copy(idCoordinatesMap = newIdCoordinatesMap)
+    }
+
+    fun addGraph(graph: Graph<out Vertex, out Edge<out Vertex>>) {
+        storeGraph(centerGraph(graph))
+    }
+
+    fun storeGraphAtIndex(
+        index: Int,
+        graph: Graph<out Vertex, out Edge<out Vertex>>,
+    )
+
+    fun replaceGraph(
+        index: Int,
+        graph: Graph<out Vertex, out Edge<out Vertex>>,
+    ) {
+        storeGraphAtIndex(index, centerGraph(graph))
     }
 }

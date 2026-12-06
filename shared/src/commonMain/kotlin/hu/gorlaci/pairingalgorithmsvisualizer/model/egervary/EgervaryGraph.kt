@@ -14,12 +14,12 @@ class EgervaryGraph(
     name: String,
     override val vertices: MutableSet<EgervaryVertex> = mutableSetOf(),
     override val edges: MutableSet<EgervaryEdge> = mutableSetOf(),
-    idCoordinateMap: MutableMap<String, Vector2D> = mutableMapOf(),
+    idCoordinatesMap: MutableMap<String, Vector2D> = mutableMapOf(),
 ) : BipartiteGraph<EgervaryVertex, EgervaryEdge>(
     name = name,
     vertices = vertices,
     edges = edges,
-    idCoordinatesMap = idCoordinateMap,
+    idCoordinatesMap = idCoordinatesMap,
     newEdge = { from, to ->
         val edge = EgervaryEdge(from, to, weight = 1)
         from.edges.add(edge)
@@ -88,8 +88,6 @@ class EgervaryGraph(
     }
 
     private fun init() {
-        createClasses()
-
         saveStep("Kiegészítjük a gráfot, hogy biztosan legyen benne teljes párosítás")
 
         completeGraph()
@@ -399,4 +397,18 @@ class EgervaryGraph(
             edge.selected = false
         }
     }
+
+    override fun copy(
+        name: String,
+        vertices: Set<EgervaryVertex>,
+        edges: Set<EgervaryEdge>,
+        idCoordinatesMap: Map<String, Vector2D>,
+        newEdge: (EgervaryVertex, EgervaryVertex) -> EgervaryEdge,
+        directed: Boolean,
+    ): EgervaryGraph = EgervaryGraph(
+        name = name,
+        vertices = vertices.toMutableSet(),
+        edges = edges.toMutableSet(),
+        idCoordinatesMap = idCoordinatesMap.toMutableMap(),
+    )
 }

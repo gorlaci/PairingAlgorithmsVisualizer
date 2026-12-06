@@ -1,22 +1,24 @@
 package hu.gorlaci.pairingalgorithmsvisualizer.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import hu.gorlaci.pairingalgorithmsvisualizer.data.GraphStorage
-import hu.gorlaci.pairingalgorithmsvisualizer.screens.TestScreen
 import hu.gorlaci.pairingalgorithmsvisualizer.screens.augmentingpath.menu.AugmentingMenuScreen
 import hu.gorlaci.pairingalgorithmsvisualizer.screens.augmentingpath.runalgorithm.AugmentingAlgorithmRunningScreen
 import hu.gorlaci.pairingalgorithmsvisualizer.screens.bfs.BreadthFirstSearchAlgorithmRunningScreen
 import hu.gorlaci.pairingalgorithmsvisualizer.screens.bfs.quiz.BreadthFirstSearchQuizScreen
 import hu.gorlaci.pairingalgorithmsvisualizer.screens.dfs.DepthFirstSearchAlgorithmRunningScreen
 import hu.gorlaci.pairingalgorithmsvisualizer.screens.dfs.quiz.DepthFirstSearchQuizScreen
+import hu.gorlaci.pairingalgorithmsvisualizer.screens.drawgraph.matrix.MatrixGraphMakerScreen
 import hu.gorlaci.pairingalgorithmsvisualizer.screens.drawgraph.matrixbipartite.MatrixBipartiteGraphMakerScreen
 import hu.gorlaci.pairingalgorithmsvisualizer.screens.drawgraph.matrixbipartiteweighted.MatrixBipartiteWeightedGraphMakerScreen
 import hu.gorlaci.pairingalgorithmsvisualizer.screens.drawgraph.menu.GraphDrawingMenu
 import hu.gorlaci.pairingalgorithmsvisualizer.screens.drawgraph.menu.VisualGraphDrawingMenu
+import hu.gorlaci.pairingalgorithmsvisualizer.screens.drawgraph.neighbourlist.NeighbourListGraphMakerScreen
 import hu.gorlaci.pairingalgorithmsvisualizer.screens.drawgraph.visual.GraphDrawingScreen
 import hu.gorlaci.pairingalgorithmsvisualizer.screens.drawgraph.visualdirected.VisualDirectedGraphDrawingScreen
 import hu.gorlaci.pairingalgorithmsvisualizer.screens.edmonds.menu.EdmondsMenuScreen
@@ -37,7 +39,7 @@ fun NavGraph(
 ) {
     NavHost(
         navController = navHostController,
-        startDestination = Screen.NewMainMenu,
+        startDestination = Screen.MainMenu,
     ) {
         composable<Screen.DrawGraph.Visual.Undirected> {
             GraphDrawingScreen(
@@ -151,7 +153,7 @@ fun NavGraph(
             )
         }
 
-        composable<Screen.NewMainMenu> {
+        composable<Screen.MainMenu> {
             val menuItems = listOf(
                 MainMenuItem(
                     algorithmName = stringResource(Res.string.bfs_algorithm),
@@ -197,16 +199,16 @@ fun NavGraph(
                         navHostController.navigate(Screen.Egervary.RunAlgorithm)
                     },
                 ),
-//                MainMenuItem(
-//                    algorithmName = "Teszt",
-//                    algorithmImage = ImageBitmap(1, 1),
-//                    onRunAlgorithm = {
-//                        navHostController.navigate(Screen.Test)
-//                    },
-//                    onQuiz = {
-//                        navHostController.navigate(Screen.DrawGraph.VisualDirected)
-//                    },
-//                ),
+                MainMenuItem(
+                    algorithmName = "Teszt",
+                    algorithmImage = ImageBitmap(1, 1),
+                    onRunAlgorithm = {
+                        navHostController.navigate(Screen.DrawGraph.MatrixGeneral)
+                    },
+                    onQuiz = {
+                        navHostController.navigate(Screen.DrawGraph.NeighbourList)
+                    },
+                ),
             )
 
             MainMenuScreen(menuItems = menuItems)
@@ -253,7 +255,10 @@ fun NavGraph(
         }
 
         composable<Screen.Test> {
-            TestScreen()
+            MatrixGraphMakerScreen(
+                graphStorage = graphStorage,
+                onBack = { navHostController.popBackStack() },
+            )
         }
 
         composable<Screen.DrawGraph.Visual.Directed> {
@@ -268,6 +273,20 @@ fun NavGraph(
                 onBack = { navHostController.popBackStack() },
                 onDirected = { navHostController.navigate(Screen.DrawGraph.Visual.Directed) },
                 onUndirected = { navHostController.navigate(Screen.DrawGraph.Visual.Undirected) },
+            )
+        }
+
+        composable<Screen.DrawGraph.MatrixGeneral> {
+            MatrixGraphMakerScreen(
+                graphStorage = graphStorage,
+                onBack = { navHostController.popBackStack() },
+            )
+        }
+
+        composable<Screen.DrawGraph.NeighbourList> {
+            NeighbourListGraphMakerScreen(
+                graphStorage = graphStorage,
+                onBack = { navHostController.popBackStack() },
             )
         }
     }

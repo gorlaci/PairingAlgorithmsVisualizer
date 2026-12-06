@@ -1,5 +1,6 @@
 package hu.gorlaci.pairingalgorithmsvisualizer.data
 
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -11,14 +12,14 @@ import hu.gorlaci.pairingalgorithmsvisualizer.model.egervary.EgervaryVertex
 import hu.gorlaci.pairingalgorithmsvisualizer.model.geometry.Vector2D
 
 class InMemoryGraphStorage : GraphStorage {
-    private val graphs = mutableStateOf(mutableListOf<Graph<out Vertex, out Edge<out Vertex>>>())
+    private val graphs: MutableState<List<Graph<out Vertex, out Edge<out Vertex>>>> = mutableStateOf(listOf())
 
     init {
         addExampleGraphs()
     }
 
     override fun storeGraph(graph: Graph<out Vertex, out Edge<out Vertex>>) {
-        graphs.value = graphs.value.toMutableList().apply { add(graph) }
+        graphs.value += graph
     }
 
     override fun getAllGraphs(vararg startIndexes: Int): State<List<Graph<out Vertex, out Edge<out Vertex>>>> {
@@ -30,6 +31,13 @@ class InMemoryGraphStorage : GraphStorage {
 
             start + (graphs.value - start.toSet())
         }
+    }
+
+    override fun storeGraphAtIndex(
+        index: Int,
+        graph: Graph<out Vertex, out Edge<out Vertex>>,
+    ) {
+        graphs.value = graphs.value.toMutableList().apply { this[index] = graph }
     }
 
     private fun addExampleGraphs() {
@@ -73,22 +81,22 @@ class InMemoryGraphStorage : GraphStorage {
                 directed = false,
             )
 
-        graph.addEdge("E", "D")
-        graph.addEdge("D", "A")
-        graph.addEdge("E", "A")
-        graph.addEdge("F", "I")
-        graph.addEdge("E", "F")
-        graph.addEdge("E", "I")
-        graph.addEdge("E", "C")
-        graph.addEdge("A", "B")
-        graph.addEdge("I", "H")
-        graph.addEdge("C", "F")
-        graph.addEdge("G", "D")
-        graph.addEdge("H", "G")
-        graph.addEdge("B", "C")
-        graph.addEdge("E", "G")
-
-        addGraph(graph)
+        addGraph(
+            graph.addEdge("E", "D")
+                .addEdge("D", "A")
+                .addEdge("E", "A")
+                .addEdge("F", "I")
+                .addEdge("E", "F")
+                .addEdge("E", "I")
+                .addEdge("E", "C")
+                .addEdge("A", "B")
+                .addEdge("I", "H")
+                .addEdge("C", "F")
+                .addEdge("G", "D")
+                .addEdge("H", "G")
+                .addEdge("B", "C")
+                .addEdge("E", "G"),
+        )
     }
 
     private fun addExampleGraph1() {
@@ -118,17 +126,17 @@ class InMemoryGraphStorage : GraphStorage {
                 newEdge = { from, to -> Edge(from, to) },
             )
 
-        graph.addEdge("A", "B")
-        graph.addEdge("A", "C")
-        graph.addEdge("B", "C")
-        graph.addEdge("C", "D")
-        graph.addEdge("D", "E")
-        graph.addEdge("E", "C")
-        graph.addEdge("E", "F")
-        graph.addEdge("F", "G")
-        graph.addEdge("G", "E")
-
-        addGraph(graph)
+        addGraph(
+            graph.addEdge("A", "B")
+                .addEdge("A", "C")
+                .addEdge("B", "C")
+                .addEdge("C", "D")
+                .addEdge("D", "E")
+                .addEdge("E", "C")
+                .addEdge("E", "F")
+                .addEdge("F", "G")
+                .addEdge("G", "E"),
+        )
     }
 
     private fun addExampleGraph2() {
@@ -182,35 +190,37 @@ class InMemoryGraphStorage : GraphStorage {
             idCoordinatesMap = coordinates,
             newEdge = { from, to -> Edge(from, to) },
         )
-        graph.addEdge("A", "1")
-        graph.addEdge("A", "7")
-        graph.addEdge("A", "9")
-        graph.addEdge("A", "0")
-        graph.addEdge("B", "2")
-        graph.addEdge("B", "5")
-        graph.addEdge("C", "3")
-        graph.addEdge("C", "5")
-        graph.addEdge("C", "6")
-        graph.addEdge("C", "8")
-        graph.addEdge("C", "9")
-        graph.addEdge("D", "4")
-        graph.addEdge("D", "7")
-        graph.addEdge("D", "8")
-        graph.addEdge("D", "9")
-        graph.addEdge("E", "4")
-        graph.addEdge("E", "5")
-        graph.addEdge("F", "6")
-        graph.addEdge("F", "7")
-        graph.addEdge("F", "8")
-        graph.addEdge("F", "0")
-        graph.addEdge("G", "2")
-        graph.addEdge("G", "3")
-        graph.addEdge("G", "4")
-        graph.addEdge("H", "2")
-        graph.addEdge("H", "3")
-        graph.addEdge("I", "2")
-        graph.addEdge("I", "3")
-        addGraph(graph)
+
+        addGraph(
+            graph.addEdge("A", "1")
+                .addEdge("A", "7")
+                .addEdge("A", "9")
+                .addEdge("A", "0")
+                .addEdge("B", "2")
+                .addEdge("B", "5")
+                .addEdge("C", "3")
+                .addEdge("C", "5")
+                .addEdge("C", "6")
+                .addEdge("C", "8")
+                .addEdge("C", "9")
+                .addEdge("D", "4")
+                .addEdge("D", "7")
+                .addEdge("D", "8")
+                .addEdge("D", "9")
+                .addEdge("E", "4")
+                .addEdge("E", "5")
+                .addEdge("F", "6")
+                .addEdge("F", "7")
+                .addEdge("F", "8")
+                .addEdge("F", "0")
+                .addEdge("G", "2")
+                .addEdge("G", "3")
+                .addEdge("G", "4")
+                .addEdge("H", "2")
+                .addEdge("H", "3")
+                .addEdge("I", "2")
+                .addEdge("I", "3"),
+        )
     }
 
     private fun addExampleGraph4() {
@@ -238,7 +248,7 @@ class InMemoryGraphStorage : GraphStorage {
         val graph = EgervaryGraph(
             name = "Példa Súlyozott Gráf 1",
             vertices = vertices,
-            idCoordinateMap = idCoordinatesMap,
+            idCoordinatesMap = idCoordinatesMap,
         )
         graph.addEdge("A", "P", weight = 8)
         graph.addEdge("A", "Q", weight = 3)
@@ -284,15 +294,16 @@ class InMemoryGraphStorage : GraphStorage {
             newEdge = { from, to -> Edge(from, to) },
             directed = true,
         )
-        graph.addEdge("A", "B")
-        graph.addEdge("A", "C")
-        graph.addEdge("A", "F")
-        graph.addEdge("B", "D")
-        graph.addEdge("C", "D")
-        graph.addEdge("C", "F")
-        graph.addEdge("D", "A")
-        graph.addEdge("E", "F")
 
-        addGraph(graph)
+        addGraph(
+            graph.addEdge("A", "B")
+                .addEdge("A", "C")
+                .addEdge("A", "F")
+                .addEdge("B", "D")
+                .addEdge("C", "D")
+                .addEdge("C", "F")
+                .addEdge("D", "A")
+                .addEdge("E", "F"),
+        )
     }
 }

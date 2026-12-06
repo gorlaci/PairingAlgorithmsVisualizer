@@ -23,10 +23,6 @@ class EgervaryAlgorithmRunningViewModel(
         graphStorage.getAllGraphs().value.filterIsInstance<EgervaryGraph>()
     }
 
-    init {
-        selectedGraph.value.createClasses()
-    }
-
     private val _steps = mutableStateOf(listOf(selectedGraph.value.toGraphicalGraph()))
 
     override val steps = derivedStateOf {
@@ -41,7 +37,6 @@ class EgervaryAlgorithmRunningViewModel(
         _steps.value = listOf(selectedGraph.value.toGraphicalGraph())
         step.value = 0
         inSetup.value = true
-        selectedGraph.value.createClasses()
     }
 
     override fun onRun() {

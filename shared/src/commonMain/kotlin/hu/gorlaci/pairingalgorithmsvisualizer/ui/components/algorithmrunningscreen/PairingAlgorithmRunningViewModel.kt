@@ -22,7 +22,7 @@ abstract class PairingAlgorithmRunningViewModel<
         if (!inSetup.value) return
 
         val graph = selectedGraph.value
-        val clickedVertex = graph.getVertexByCoordinates(position) ?: return
+        val clickedVertex = graph.getVertexByPosition(position) ?: return
         if (selectedVertex == null) {
             selectedVertex = clickedVertex
             graphicalGraph.value = graphicalGraph.value.changeVertex(

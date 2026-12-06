@@ -11,9 +11,9 @@ import hu.gorlaci.pairingalgorithmsvisualizer.ui.model.GraphicalVertex
 import hu.gorlaci.pairingalgorithmsvisualizer.ui.model.HighlightType
 
 class AugmentingPathGraph(
-    override val vertices: MutableSet<AugmentingPathVertex> = mutableSetOf(),
+    vertices: Set<AugmentingPathVertex> = setOf(),
     name: String = "",
-    idCoordinatesMap: MutableMap<String, Vector2D> = mutableMapOf(),
+    override val idCoordinatesMap: MutableMap<String, Vector2D> = mutableMapOf(),
 ) : BipartiteGraph<AugmentingPathVertex, Edge<AugmentingPathVertex>>(
     name = name,
     vertices = vertices,
@@ -24,7 +24,7 @@ class AugmentingPathGraph(
     PairableGraph<AugmentingPathVertex, Edge<AugmentingPathVertex>>,
     AlgorithmRunningGraph {
 
-    override val edges: MutableSet<Edge<AugmentingPathVertex>>
+    override val edges: Set<Edge<AugmentingPathVertex>>
         get() {
             val set = mutableSetOf<Edge<AugmentingPathVertex>>()
             vertices.forEach { vertex ->
@@ -178,7 +178,6 @@ class AugmentingPathGraph(
 
     override fun runAlgorithm() {
         saveStep()
-        createClasses()
         saveStep(StepType.Nothing("Megállapítjuk a két osztályt"))
         reset()
         saveStep(StepType.Nothing("Kiindulunk a megadott párosításból"))
@@ -434,8 +433,6 @@ class AugmentingPathGraph(
         activeVertex = null
         augmentingPathVertices.clear()
         minCoverSet.clear()
-        class1.clear()
-        class2.clear()
     }
 }
 

@@ -41,4 +41,21 @@ data class Vector2D(
     fun toOffset() = Offset(x.toFloat(), y.toFloat())
 
     fun distanceTo(other: Vector2D) = (this - other).length()
+
+    fun limitX(
+        min: Double,
+        max: Double,
+    ): Vector2D = Vector2D(x.coerceIn(min, max), y)
+
+    fun limitY(
+        min: Double,
+        max: Double,
+    ): Vector2D = Vector2D(x, y.coerceIn(min, max))
+
+    fun limit(
+        minX: Double,
+        maxX: Double,
+        minY: Double,
+        maxY: Double,
+    ): Vector2D = Vector2D(x.coerceIn(minX, maxX), y.coerceIn(minY, maxY))
 }

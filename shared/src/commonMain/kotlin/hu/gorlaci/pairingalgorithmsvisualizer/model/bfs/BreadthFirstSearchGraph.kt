@@ -23,7 +23,7 @@ import hu.gorlaci.pairingalgorithmsvisualizer.util.withCapitalArticle
 class BreadthFirstSearchGraph(
     override val vertices: MutableSet<BreadthFirstSearchVertex> = mutableSetOf(),
     name: String = "",
-    idCoordinatesMap: MutableMap<String, Vector2D> = mutableMapOf(),
+    override val idCoordinatesMap: MutableMap<String, Vector2D> = mutableMapOf(),
     directed: Boolean,
 ) : Graph<BreadthFirstSearchVertex, Edge<BreadthFirstSearchVertex>>(
     name = name,

@@ -25,6 +25,12 @@ object Screen {
         object MatrixBipartiteWeighted
 
         @Serializable
+        object MatrixGeneral
+
+        @Serializable
+        object NeighbourList
+
+        @Serializable
         object Menu
     }
 
@@ -60,9 +66,6 @@ object Screen {
 
     @Serializable
     object MainMenu
-
-    @Serializable
-    object NewMainMenu
 
     object BreadthFirstSearch {
 

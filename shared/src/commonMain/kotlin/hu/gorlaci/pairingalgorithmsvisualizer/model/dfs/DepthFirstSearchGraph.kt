@@ -18,7 +18,7 @@ import hu.gorlaci.pairingalgorithmsvisualizer.ui.model.HighlightType
 class DepthFirstSearchGraph(
     override val vertices: MutableSet<DepthFirstSearchVertex> = mutableSetOf(),
     name: String = "",
-    idCoordinatesMap: MutableMap<String, Vector2D> = mutableMapOf(),
+    override val idCoordinatesMap: MutableMap<String, Vector2D> = mutableMapOf(),
     directed: Boolean,
 ) : Graph<DepthFirstSearchVertex, Edge<DepthFirstSearchVertex>>(
     name = name,
@@ -115,8 +115,6 @@ class DepthFirstSearchGraph(
     }
 
     fun getTree(): DepthFirstSearchGraph {
-        var newActiveNeighbour: DepthFirstSearchVertex? = null
-        var newActiveVertex: DepthFirstSearchVertex? = null
         val treeVertices = vertices.filter { it.reachedNumber != null }.map { vertex ->
             DepthFirstSearchVertex(
                 id = vertex.id,
@@ -136,17 +134,9 @@ class DepthFirstSearchGraph(
                     newVertex.neighbours.add(newParent)
                 }
             }
-            if (originalVertex == activeNeighbour) {
-                newActiveNeighbour = newVertex
-            }
-            if (originalVertex == activeVertex) {
-                newActiveVertex = newVertex
-            }
         }
         return DepthFirstSearchGraph(
             vertices = treeVertices,
-//            activeVertex = newActiveVertex,
-//            activeNeighbour = newActiveNeighbour,
             directed = directed,
         )
     }
