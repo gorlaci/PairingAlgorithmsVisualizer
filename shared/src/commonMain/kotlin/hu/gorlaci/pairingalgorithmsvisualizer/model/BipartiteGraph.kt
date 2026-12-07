@@ -7,13 +7,15 @@ abstract class BipartiteGraph<VertexType : Vertex, EdgeType : Edge<VertexType>>(
     vertices: Set<VertexType> = setOf(),
     edges: Set<EdgeType> = setOf(),
     idCoordinatesMap: Map<String, Vector2D> = mapOf(),
+    newVertex: (String) -> VertexType,
     newEdge: (VertexType, VertexType) -> EdgeType,
 ) : Graph<VertexType, EdgeType>(
-    name,
-    vertices,
-    edges,
-    idCoordinatesMap,
-    newEdge,
+    name = name,
+    vertices = vertices,
+    edges = edges,
+    idCoordinatesMap = idCoordinatesMap,
+    newVertex = newVertex,
+    newEdge = newEdge,
 ) {
 
     val class1: MutableSet<VertexType>

@@ -110,6 +110,7 @@ class MatrixBipartiteGraphMakerViewmodel(
             edges = edges,
             idCoordinatesMap = coordinateMap,
             newEdge = { a, b -> Edge(a, b) },
+            newVertex = { id -> Vertex(id) },
         )
 
         return graph

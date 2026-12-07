@@ -25,6 +25,7 @@ class DepthFirstSearchGraph(
     vertices = vertices,
     edges = mutableSetOf(),
     idCoordinatesMap = idCoordinatesMap,
+    newVertex = { id -> DepthFirstSearchVertex(id) },
     newEdge = { from, to -> Edge(from, to) },
     directed = directed,
 ),

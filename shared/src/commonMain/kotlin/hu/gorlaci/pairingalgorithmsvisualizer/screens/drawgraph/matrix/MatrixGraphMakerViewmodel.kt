@@ -22,6 +22,7 @@ class MatrixGraphMakerViewmodel(
         Graph(
             name = DEFAULT_GRAPH_NAME,
             vertices = List(DEFAULT_GRAPH_VERTICES) { Vertex(('A' + it).toString()) }.toMutableSet(),
+            newVertex = { id -> Vertex(id) },
             newEdge = { from, to -> Edge(from, to) },
             directed = true,
         ),
@@ -63,6 +64,7 @@ class MatrixGraphMakerViewmodel(
                 idCoordinatesMap = graph.value.idCoordinatesMap.filterKeys { key ->
                     key in newVertices.map { it.name }
                 },
+                newVertex = { id -> Vertex(id) },
                 newEdge = { from, to -> Edge(from, to) },
                 directed = true,
             )
@@ -76,6 +78,7 @@ class MatrixGraphMakerViewmodel(
                 vertices = newVertices,
                 edges = graph.value.edges,
                 idCoordinatesMap = graph.value.idCoordinatesMap,
+                newVertex = { id -> Vertex(id) },
                 newEdge = { from, to -> Edge(from, to) },
                 directed = true,
             )
@@ -101,6 +104,7 @@ class MatrixGraphMakerViewmodel(
                     vertices = graph.value.vertices,
                     edges = graph.value.edges - edgeToRemove,
                     idCoordinatesMap = graph.value.idCoordinatesMap,
+                    newVertex = { id -> Vertex(id) },
                     newEdge = { from, to -> Edge(from, to) },
                     directed = true,
                 )
@@ -134,6 +138,7 @@ class MatrixGraphMakerViewmodel(
         graph.value = Graph(
             name = DEFAULT_GRAPH_NAME,
             vertices = List(DEFAULT_GRAPH_VERTICES) { Vertex(('A' + it).toString()) }.toMutableSet(),
+            newVertex = { id -> Vertex(id) },
             newEdge = { from, to -> Edge(from, to) },
             directed = true,
         )

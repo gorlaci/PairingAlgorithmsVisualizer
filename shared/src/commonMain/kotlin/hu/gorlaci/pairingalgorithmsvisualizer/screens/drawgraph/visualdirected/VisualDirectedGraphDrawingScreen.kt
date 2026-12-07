@@ -1,5 +1,3 @@
-@file:Suppress("ktlint:standard:no-wildcard-imports")
-
 package hu.gorlaci.pairingalgorithmsvisualizer.screens.drawgraph.visualdirected
 
 import androidx.compose.foundation.layout.*
@@ -13,6 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import hu.gorlaci.pairingalgorithmsvisualizer.data.GraphStorage
+import hu.gorlaci.pairingalgorithmsvisualizer.screens.drawgraph.visualdirected.VisualDirectedGraphDrawingScreenViewmodel.DrawMode
 import hu.gorlaci.pairingalgorithmsvisualizer.ui.components.SimpleTopAppbar
 import hu.gorlaci.pairingalgorithmsvisualizer.ui.components.graphcanvas.DirectedGraphCanvas
 import org.jetbrains.compose.resources.stringResource
@@ -77,7 +76,7 @@ fun VisualDirectedGraphDrawingScreen(
                     onClick = { viewModel.changeDrawMode(DrawMode.EDGE) },
                     enabled = drawMode != DrawMode.EDGE,
                 ) {
-                    Text(stringResource(Res.string.add_edge_button))
+                    Text(stringResource(Res.string.edit_edge_button))
                 }
                 Button(
                     onClick = {

@@ -19,6 +19,7 @@ class AugmentingPathGraph(
     vertices = vertices,
     edges = mutableSetOf(),
     idCoordinatesMap = idCoordinatesMap,
+    newVertex = { id -> AugmentingPathVertex(id) },
     newEdge = { from, to -> Edge(from, to) },
 ),
     PairableGraph<AugmentingPathVertex, Edge<AugmentingPathVertex>>,

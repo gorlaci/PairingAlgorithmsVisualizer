@@ -34,10 +34,15 @@ class InMemoryGraphStorage : GraphStorage {
     }
 
     override fun storeGraphAtIndex(
-        index: Int,
+        oldGraph: Graph<out Vertex, out Edge<out Vertex>>,
         graph: Graph<out Vertex, out Edge<out Vertex>>,
     ) {
-        graphs.value = graphs.value.toMutableList().apply { this[index] = graph }
+        graphs.value = graphs.value.toMutableList().apply { this[this.indexOf(oldGraph)] = graph }
+    }
+
+    override fun getGraphByName(name: String): Graph<out Vertex, out Edge<out Vertex>> = graphs.value.first {
+        it.name ==
+            name
     }
 
     private fun addExampleGraphs() {
@@ -77,6 +82,7 @@ class InMemoryGraphStorage : GraphStorage {
                         "I" to Vector2D(100.0, -200.0),
                     ),
                 name = "Példa Gráf 1",
+                newVertex = { id -> Vertex(id) },
                 newEdge = { from, to -> Edge(from, to) },
                 directed = false,
             )
@@ -123,6 +129,7 @@ class InMemoryGraphStorage : GraphStorage {
                         "G" to Vector2D(100.0, -150.0),
                     ),
                 name = "Példa Gráf 2",
+                newVertex = { id -> Vertex(id) },
                 newEdge = { from, to -> Edge(from, to) },
             )
 
@@ -166,6 +173,7 @@ class InMemoryGraphStorage : GraphStorage {
                     "G" to Vector2D(150.0, 100.0),
                 ),
             name = "Példa Páros Gráf 1",
+            newVertex = { id -> Vertex(id) },
             newEdge = { from, to -> Edge(from, to) },
         )
         addGraph(graph)
@@ -188,6 +196,7 @@ class InMemoryGraphStorage : GraphStorage {
             vertices = vertices,
             edges = mutableSetOf(),
             idCoordinatesMap = coordinates,
+            newVertex = { id -> Vertex(id) },
             newEdge = { from, to -> Edge(from, to) },
         )
 
@@ -291,6 +300,7 @@ class InMemoryGraphStorage : GraphStorage {
             name = "Irányított Gráf 1",
             vertices = vertices,
             idCoordinatesMap = coordinates,
+            newVertex = { id -> Vertex(id) },
             newEdge = { from, to -> Edge(from, to) },
             directed = true,
         )

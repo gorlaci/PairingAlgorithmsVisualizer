@@ -13,6 +13,7 @@ open class Graph<VertexType : Vertex, EdgeType : Edge<VertexType>>(
     open val vertices: Set<VertexType> = setOf(),
     open val edges: Set<EdgeType> = setOf(),
     open val idCoordinatesMap: Map<String, Vector2D> = mapOf(),
+    private val newVertex: (String) -> VertexType,
     private val newEdge: (VertexType, VertexType) -> EdgeType,
     val directed: Boolean = false,
 ) {
@@ -95,13 +96,31 @@ open class Graph<VertexType : Vertex, EdgeType : Edge<VertexType>>(
     fun addEdge(
         fromVertex: VertexType,
         toVertex: VertexType,
-    ): Graph<VertexType, EdgeType> = Graph(
-        name = name,
-        vertices = vertices,
+    ): Graph<VertexType, EdgeType> = copy(
         edges = edges + newEdge(fromVertex, toVertex),
-        idCoordinatesMap = idCoordinatesMap,
-        newEdge = newEdge,
-        directed = directed,
+    )
+
+    fun addVertex(
+        id: String,
+        coordinates: Vector2D,
+    ): Graph<VertexType, EdgeType> {
+        val vertex = newVertex(id)
+        return copy(
+            vertices = vertices + vertex,
+            idCoordinatesMap = idCoordinatesMap + (id to coordinates),
+        )
+    }
+
+    fun removeVertex(vertex: Vertex): Graph<VertexType, EdgeType> = copy(
+        vertices = vertices.filterNot { it == vertex }.toSet(),
+        edges = edges.filterNot { it.fromVertex == vertex || it.toVertex == vertex }.toSet(),
+        idCoordinatesMap = idCoordinatesMap.toMutableMap().apply {
+            remove(vertex.name)
+        },
+    )
+
+    fun removeEdge(edge: Edge<out Vertex>): Graph<VertexType, EdgeType> = copy(
+        edges = edges.filterNot { it == edge }.toSet(),
     )
 
     open fun getNeighbours(vertex: Vertex): Set<VertexType> {
@@ -121,6 +140,7 @@ open class Graph<VertexType : Vertex, EdgeType : Edge<VertexType>>(
             directed: Boolean,
         ): Graph<Vertex, Edge<Vertex>> = Graph(
             name = name,
+            newVertex = { id -> Vertex(id) },
             newEdge = { from, to -> Edge(from, to) },
             directed = directed,
         )
@@ -131,6 +151,7 @@ open class Graph<VertexType : Vertex, EdgeType : Edge<VertexType>>(
         vertices: Set<VertexType> = this.vertices,
         edges: Set<EdgeType> = this.edges,
         idCoordinatesMap: Map<String, Vector2D> = this.idCoordinatesMap,
+        newVertex: (String) -> VertexType = this.newVertex,
         newEdge: (VertexType, VertexType) -> EdgeType = this.newEdge,
         directed: Boolean = this.directed,
     ): Graph<VertexType, EdgeType> = Graph(
@@ -138,6 +159,7 @@ open class Graph<VertexType : Vertex, EdgeType : Edge<VertexType>>(
         vertices = vertices,
         edges = edges,
         idCoordinatesMap = idCoordinatesMap,
+        newVertex = newVertex,
         newEdge = newEdge,
         directed = directed,
     )

@@ -78,7 +78,7 @@ fun UndirectedGraphDrawingScreen(
                     onClick = { viewModel.changeDrawMode(DrawMode.EDGE) },
                     enabled = drawMode != DrawMode.EDGE,
                 ) {
-                    Text(stringResource(Res.string.add_edge_button))
+                    Text(stringResource(Res.string.edit_edge_button))
                 }
                 Button(
                     onClick = {

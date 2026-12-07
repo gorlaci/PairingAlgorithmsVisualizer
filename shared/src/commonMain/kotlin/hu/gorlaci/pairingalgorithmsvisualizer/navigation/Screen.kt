@@ -17,6 +17,9 @@ object Screen {
 
                 @Serializable
                 object Directed
+
+                @Serializable
+                class Edit(val graphName: String)
             }
 
             @Serializable

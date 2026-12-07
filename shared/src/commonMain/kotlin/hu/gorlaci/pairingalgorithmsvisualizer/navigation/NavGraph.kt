@@ -5,6 +5,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
 import hu.gorlaci.pairingalgorithmsvisualizer.data.GraphStorage
 import hu.gorlaci.pairingalgorithmsvisualizer.screens.augmentingpath.menu.AugmentingMenuScreen
 import hu.gorlaci.pairingalgorithmsvisualizer.screens.augmentingpath.runalgorithm.AugmentingAlgorithmRunningScreen
@@ -19,6 +20,7 @@ import hu.gorlaci.pairingalgorithmsvisualizer.screens.drawgraph.menu.SimpleGraph
 import hu.gorlaci.pairingalgorithmsvisualizer.screens.drawgraph.neighbourlist.NeighbourListGraphMakerScreen
 import hu.gorlaci.pairingalgorithmsvisualizer.screens.drawgraph.visual.UndirectedGraphDrawingScreen
 import hu.gorlaci.pairingalgorithmsvisualizer.screens.drawgraph.visualdirected.VisualDirectedGraphDrawingScreen
+import hu.gorlaci.pairingalgorithmsvisualizer.screens.drawgraph.visualedit.VisualGraphEditScreen
 import hu.gorlaci.pairingalgorithmsvisualizer.screens.edmonds.menu.EdmondsMenuScreen
 import hu.gorlaci.pairingalgorithmsvisualizer.screens.edmonds.quiz.EdmondsQuizScreen
 import hu.gorlaci.pairingalgorithmsvisualizer.screens.edmonds.runalgorithm.EdmondsAlgorithmRunningScreen
@@ -206,6 +208,9 @@ fun NavGraph(
                 onNewGraph = {
                     navHostController.navigate(Screen.DrawGraph.Simple.Menu)
                 },
+                onEditGraph = { graphName ->
+                    navHostController.navigate(Screen.DrawGraph.Simple.Visual.Edit(graphName))
+                },
             )
         }
 
@@ -225,6 +230,9 @@ fun NavGraph(
                 onBack = { navHostController.popBackStack() },
                 onNewGraph = {
                     navHostController.navigate(Screen.DrawGraph.Simple.Menu)
+                },
+                onEditGraph = { graphName ->
+                    navHostController.navigate(Screen.DrawGraph.Simple.Visual.Edit(graphName))
                 },
             )
         }
@@ -274,6 +282,16 @@ fun NavGraph(
             NeighbourListGraphMakerScreen(
                 graphStorage = graphStorage,
                 onBack = { navHostController.popBackStack() },
+            )
+        }
+
+        composable<Screen.DrawGraph.Simple.Visual.Edit> { backStackEntry ->
+            val navObject = backStackEntry.toRoute<Screen.DrawGraph.Simple.Visual.Edit>()
+
+            VisualGraphEditScreen(
+                graphStorage = graphStorage,
+                onBack = { navHostController.popBackStack() },
+                graphToEdit = graphStorage.getGraphByName(navObject.graphName),
             )
         }
     }

@@ -24,6 +24,7 @@ fun BreadthFirstSearchQuizScreen(
     graphStorage: GraphStorage,
     onBack: () -> Unit,
     onNewGraph: () -> Unit,
+    onEditGraph: (String) -> Unit,
 ) {
     val viewModel = viewModel { BreadthFirstSearchQuizScreenViewModel(graphStorage) }
 
@@ -41,6 +42,8 @@ fun BreadthFirstSearchQuizScreen(
         title = stringResource(Res.string.quiz_screen),
         onNavigateBack = onBack,
         onNewGraph = onNewGraph,
+        onEditGraph = onEditGraph,
+        modifier = Modifier.fillMaxSize(),
         skipButtonsShown = false,
         legend = {
             OpenableLegend {

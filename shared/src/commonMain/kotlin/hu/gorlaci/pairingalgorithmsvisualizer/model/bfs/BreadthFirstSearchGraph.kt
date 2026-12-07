@@ -30,6 +30,7 @@ class BreadthFirstSearchGraph(
     vertices = vertices,
     edges = mutableSetOf(),
     idCoordinatesMap = idCoordinatesMap,
+    newVertex = { id -> BreadthFirstSearchVertex(id) },
     newEdge = { from, to -> Edge(from, to) },
     directed = directed,
 ),

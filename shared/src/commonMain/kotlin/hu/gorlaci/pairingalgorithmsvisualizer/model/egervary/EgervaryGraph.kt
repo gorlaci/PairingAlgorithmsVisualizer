@@ -20,6 +20,7 @@ class EgervaryGraph(
     vertices = vertices,
     edges = edges,
     idCoordinatesMap = idCoordinatesMap,
+    newVertex = { id -> EgervaryVertex(id) },
     newEdge = { from, to ->
         val edge = EgervaryEdge(from, to, weight = 1)
         from.edges.add(edge)
@@ -403,6 +404,7 @@ class EgervaryGraph(
         vertices: Set<EgervaryVertex>,
         edges: Set<EgervaryEdge>,
         idCoordinatesMap: Map<String, Vector2D>,
+        newVertex: (String) -> EgervaryVertex,
         newEdge: (EgervaryVertex, EgervaryVertex) -> EgervaryEdge,
         directed: Boolean,
     ): EgervaryGraph = EgervaryGraph(

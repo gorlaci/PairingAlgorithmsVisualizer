@@ -25,6 +25,7 @@ fun BreadthFirstSearchAlgorithmRunningScreen(
     graphStorage: GraphStorage,
     onBack: () -> Unit,
     onNewGraph: () -> Unit,
+    onEditGraph: (String) -> Unit,
 ) {
     val viewModel = viewModel { BreadthFirstSearchAlgorithmRunningViewModel(graphStorage) }
 
@@ -35,6 +36,7 @@ fun BreadthFirstSearchAlgorithmRunningScreen(
         title = stringResource(Res.string.bfs_algorithm),
         onNavigateBack = onBack,
         onNewGraph = onNewGraph,
+        onEditGraph = onEditGraph,
         modifier = Modifier.fillMaxSize(),
         skipButtonsShown = false,
         legend = {

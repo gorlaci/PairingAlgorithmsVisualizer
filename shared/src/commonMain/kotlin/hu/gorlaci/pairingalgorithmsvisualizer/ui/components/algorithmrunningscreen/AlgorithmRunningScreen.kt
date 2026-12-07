@@ -11,7 +11,7 @@ import androidx.compose.ui.unit.dp
 import hu.gorlaci.pairingalgorithmsvisualizer.model.Edge
 import hu.gorlaci.pairingalgorithmsvisualizer.model.Graph
 import hu.gorlaci.pairingalgorithmsvisualizer.model.Vertex
-import hu.gorlaci.pairingalgorithmsvisualizer.ui.components.GraphSelectionDropdown
+import hu.gorlaci.pairingalgorithmsvisualizer.ui.components.GraphSelector
 import hu.gorlaci.pairingalgorithmsvisualizer.ui.components.SimpleTopAppbar
 import hu.gorlaci.pairingalgorithmsvisualizer.ui.components.StepSelector
 import hu.gorlaci.pairingalgorithmsvisualizer.ui.components.graphcanvas.GraphCanvas
@@ -31,6 +31,7 @@ fun <
     onNewGraph: () -> Unit,
     modifier: Modifier = Modifier,
     skipButtonsShown: Boolean = true,
+    onEditGraph: ((String) -> Unit)? = null,
     legend: @Composable ColumnScope.() -> Unit = { Spacer(modifier = Modifier.height(0.dp)) },
     controls: @Composable () -> Unit = {},
     description: (@Composable ColumnScope.() -> Unit)? = null,
@@ -74,11 +75,12 @@ fun <
                 modifier = Modifier.fillMaxSize().weight(1f),
             ) {
                 Row {
-                    GraphSelectionDropdown(
+                    GraphSelector(
                         selectedGraph = selectedGraph,
                         graphList = graphList,
                         onGraphSelected = viewModel::onGraphSelected,
                         onNewGraph = onNewGraph,
+                        onEditGraph = onEditGraph,
                     )
                     controls()
                 }

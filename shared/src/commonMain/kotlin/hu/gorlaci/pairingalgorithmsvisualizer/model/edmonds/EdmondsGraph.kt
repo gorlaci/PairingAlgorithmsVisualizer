@@ -30,6 +30,7 @@ class EdmondsGraph(
     vertices = vertices,
     edges = edges,
     idCoordinatesMap = idCoordinatesMap,
+    newVertex = { id -> EdmondsVertex(id) },
     newEdge = { from, to -> EdmondsEdge(from, to) },
 ),
     PairableGraph<EdmondsVertex, EdmondsEdge>,

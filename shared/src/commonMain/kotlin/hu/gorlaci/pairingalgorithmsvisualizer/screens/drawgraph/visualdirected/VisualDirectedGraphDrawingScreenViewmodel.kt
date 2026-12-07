@@ -145,9 +145,9 @@ class VisualDirectedGraphDrawingScreenViewmodel(
     fun onNameChange(newName: String) {
         graph.value = graph.value.copy(name = newName)
     }
-}
 
-enum class DrawMode {
-    VERTEX,
-    EDGE,
+    enum class DrawMode {
+        VERTEX,
+        EDGE,
+    }
 }

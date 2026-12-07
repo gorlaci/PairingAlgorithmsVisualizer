@@ -33,6 +33,7 @@ sealed interface NeighbourListGraphMakerState {
                     edges = edges,
                     idCoordinatesMap = idCoordinatesMap,
                     newEdge = { from, to -> Edge(from, to) },
+                    newVertex = { id -> Vertex(id) },
                     directed = true,
                 ),
             )

@@ -15,7 +15,7 @@ import hu.gorlaci.pairingalgorithmsvisualizer.data.GraphStorage
 import hu.gorlaci.pairingalgorithmsvisualizer.model.edmonds.quiz.EdmondsEdgeType
 import hu.gorlaci.pairingalgorithmsvisualizer.screens.edmonds.quiz.EdmondsQuizScreenViewmodel.QuestionMode.*
 import hu.gorlaci.pairingalgorithmsvisualizer.ui.components.AnswerCard
-import hu.gorlaci.pairingalgorithmsvisualizer.ui.components.GraphSelectionDropdown
+import hu.gorlaci.pairingalgorithmsvisualizer.ui.components.GraphSelector
 import hu.gorlaci.pairingalgorithmsvisualizer.ui.components.SimpleTopAppbar
 import hu.gorlaci.pairingalgorithmsvisualizer.ui.components.graphcanvas.UndirectedGraphCanvas
 import hu.gorlaci.pairingalgorithmsvisualizer.ui.components.legend.EdmondsLegend
@@ -61,7 +61,7 @@ fun EdmondsQuizScreen(
             Column(
                 modifier = Modifier.fillMaxHeight().weight(1f),
             ) {
-                GraphSelectionDropdown(
+                GraphSelector(
                     selectedGraph = selectedGraph,
                     graphList = graphList,
                     onGraphSelected = viewModel::onGraphSelected,

@@ -7,8 +7,9 @@
     <string name="previous_button">Vissza</string>
     <string name="done_button">Kész</string>
     <string name="restart_button">Újraindítás</string>
-    <string name="add_vertex_button">Csúcs hozzáadása</string>
-    <string name="add_edge_button">Él hozzáadása</string>
+    <string name="add_vertex_button">Csúcsok hozzáadása</string>
+    <string name="remove_vertex_button">Csúcsok törlése</string>
+    <string name="edit_edge_button">Élek szerkesztése</string>
     <string name="save_button">Mentés</string>
     <string name="custom_graph_default_name">Saját gráf</string>
     <string name="draw_visual_screen">Gráf rajzolása</string>
@@ -24,4 +25,5 @@
     <string name="draw_undirected">Irányítatlan rajzolása</string>
     <string name="draw_neighbour_list">Szomszédsági lista</string>
     <string name="draw_adjacency_matrix">Szomszédsági táblázat</string>
+    <string name="edit_graph_screen">Gráf szerkesztése</string>
 </resources>
