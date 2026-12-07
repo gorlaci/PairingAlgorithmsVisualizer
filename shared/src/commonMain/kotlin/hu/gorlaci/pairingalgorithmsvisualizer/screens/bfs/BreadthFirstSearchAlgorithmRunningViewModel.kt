@@ -80,6 +80,8 @@ open class BreadthFirstSearchAlgorithmRunningViewModel(
     override fun onRun() {
         val graph = selectedGraph.value
 
+        graph.resetAlgorithm()
+
         when (dataStructure.value) {
             DataStructure.List -> graph.runListAlgorithm(selectedVertex)
             DataStructure.Matrix -> graph.runMatrixAlgorithm(selectedVertex)
@@ -91,7 +93,7 @@ open class BreadthFirstSearchAlgorithmRunningViewModel(
 
         step.value = 0
 
-        graphicalGraph.value = steps.value[0]
+        setGraphicalGraph()
 
         inSetup.value = false
     }

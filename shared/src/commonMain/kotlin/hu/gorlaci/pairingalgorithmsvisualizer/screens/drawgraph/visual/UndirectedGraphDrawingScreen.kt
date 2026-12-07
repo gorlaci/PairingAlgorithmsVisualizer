@@ -20,7 +20,7 @@ import org.jetbrains.compose.resources.stringResource
 import pairingalgorithmsvisualizer.shared.generated.resources.*
 
 @Composable
-fun GraphDrawingScreen(
+fun UndirectedGraphDrawingScreen(
     graphStorage: GraphStorage,
     onBack: () -> Unit,
 ) {

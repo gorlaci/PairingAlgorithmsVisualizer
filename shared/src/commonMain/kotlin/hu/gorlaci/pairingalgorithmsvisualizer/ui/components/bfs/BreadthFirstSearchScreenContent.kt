@@ -99,10 +99,12 @@ fun BreadthFirstSearchScreenContent(
 
                 if (activeVertex != null) {
                     if (currentGraph.processedVertices.isNotEmpty()) {
-                        Text(
-                            text = ", ",
-                            fontSize = 20.sp,
-                        )
+                        if (processedVertices.isNotEmpty()) {
+                            Text(
+                                text = ", ",
+                                fontSize = 20.sp,
+                            )
+                        }
                     }
                     CrossableText(
                         text = activeVertex.name,
@@ -112,7 +114,7 @@ fun BreadthFirstSearchScreenContent(
                     )
                 }
 
-                if (processedVertices.isNotEmpty() || activeVertex != null) {
+                if ((processedVertices.isNotEmpty() || activeVertex != null) && queue.isNotEmpty()) {
                     Text(
                         text = ", ",
                         fontSize = 20.sp,

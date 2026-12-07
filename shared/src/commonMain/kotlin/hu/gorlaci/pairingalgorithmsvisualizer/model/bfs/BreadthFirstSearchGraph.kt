@@ -34,6 +34,7 @@ class BreadthFirstSearchGraph(
     directed = directed,
 ),
     AlgorithmRunningGraph {
+
     private constructor(
         vertices: MutableSet<BreadthFirstSearchVertex> = mutableSetOf(),
         name: String = "",
@@ -394,24 +395,27 @@ class BreadthFirstSearchGraph(
                 vertices.forEach { potentialNeighbour ->
                     activeNeighbour = potentialNeighbour
 
-                    visitedNeighbours.add(potentialNeighbour)
                     if (potentialNeighbour !in vertex.neighbours) {
                         saveStep(
-                            BreadthFirstSearchStepType.Nothing(
-                                "${withCapitalArticle(
+                            BreadthFirstSearchStepType.CheckNeighbour(
+                                description = "${withCapitalArticle(
                                     potentialNeighbour.name,
                                 )} csúcs nem szomszédja ${withArticle(vertex.name)} csúcsnak",
+                                vertex = vertex,
+                                neighbour = potentialNeighbour,
+                                connected = false,
                             ),
                         )
                     } else {
                         saveStep(
-                            BreadthFirstSearchStepType.SelectedNeighbour(
+                            BreadthFirstSearchStepType.CheckNeighbour(
                                 description =
                                     "Vizsgáljuk meg ${withArticle(
                                         vertex.name,
                                     )} csúcs ${potentialNeighbour.name} szomszédját",
                                 vertex = vertex,
                                 neighbour = potentialNeighbour,
+                                connected = true,
                             ),
                         )
                         if (potentialNeighbour !in processedVertices && potentialNeighbour !in queue) {
@@ -454,6 +458,8 @@ class BreadthFirstSearchGraph(
                             )
                         }
                     }
+
+                    visitedNeighbours.add(potentialNeighbour)
                 }
                 activeNeighbour = null
                 saveStep("Végigolvastuk a sort")

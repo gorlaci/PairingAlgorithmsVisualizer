@@ -1,7 +1,6 @@
 package hu.gorlaci.pairingalgorithmsvisualizer.navigation
 
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.graphics.ImageBitmap
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -16,10 +15,9 @@ import hu.gorlaci.pairingalgorithmsvisualizer.screens.dfs.quiz.DepthFirstSearchQ
 import hu.gorlaci.pairingalgorithmsvisualizer.screens.drawgraph.matrix.MatrixGraphMakerScreen
 import hu.gorlaci.pairingalgorithmsvisualizer.screens.drawgraph.matrixbipartite.MatrixBipartiteGraphMakerScreen
 import hu.gorlaci.pairingalgorithmsvisualizer.screens.drawgraph.matrixbipartiteweighted.MatrixBipartiteWeightedGraphMakerScreen
-import hu.gorlaci.pairingalgorithmsvisualizer.screens.drawgraph.menu.GraphDrawingMenu
-import hu.gorlaci.pairingalgorithmsvisualizer.screens.drawgraph.menu.VisualGraphDrawingMenu
+import hu.gorlaci.pairingalgorithmsvisualizer.screens.drawgraph.menu.SimpleGraphDrawingMenu
 import hu.gorlaci.pairingalgorithmsvisualizer.screens.drawgraph.neighbourlist.NeighbourListGraphMakerScreen
-import hu.gorlaci.pairingalgorithmsvisualizer.screens.drawgraph.visual.GraphDrawingScreen
+import hu.gorlaci.pairingalgorithmsvisualizer.screens.drawgraph.visual.UndirectedGraphDrawingScreen
 import hu.gorlaci.pairingalgorithmsvisualizer.screens.drawgraph.visualdirected.VisualDirectedGraphDrawingScreen
 import hu.gorlaci.pairingalgorithmsvisualizer.screens.edmonds.menu.EdmondsMenuScreen
 import hu.gorlaci.pairingalgorithmsvisualizer.screens.edmonds.quiz.EdmondsQuizScreen
@@ -41,8 +39,8 @@ fun NavGraph(
         navController = navHostController,
         startDestination = Screen.MainMenu,
     ) {
-        composable<Screen.DrawGraph.Visual.Undirected> {
-            GraphDrawingScreen(
+        composable<Screen.DrawGraph.Simple.Visual.Undirected> {
+            UndirectedGraphDrawingScreen(
                 graphStorage = graphStorage,
                 onBack = { navHostController.popBackStack() },
             )
@@ -53,7 +51,7 @@ fun NavGraph(
                 graphStorage = graphStorage,
                 onBack = { navHostController.popBackStack() },
                 onNewGraph = {
-                    navHostController.navigate(Screen.DrawGraph.Visual.Undirected)
+                    navHostController.navigate(Screen.DrawGraph.Simple.Visual.Undirected)
                 },
             )
         }
@@ -61,7 +59,7 @@ fun NavGraph(
         composable<Screen.Edmonds.Menu> {
             EdmondsMenuScreen(
                 onDrawGraphClick = {
-                    navHostController.navigate(Screen.DrawGraph.Visual.Undirected)
+                    navHostController.navigate(Screen.DrawGraph.Simple.Visual.Undirected)
                 },
                 onRunAlgorithmClick = {
                     navHostController.navigate(Screen.Edmonds.RunAlgorithm)
@@ -78,14 +76,14 @@ fun NavGraph(
                 graphStorage = graphStorage,
                 onBack = { navHostController.popBackStack() },
                 onNewGraph = {
-                    navHostController.navigate(Screen.DrawGraph.Visual.Undirected)
+                    navHostController.navigate(Screen.DrawGraph.Simple.Visual.Undirected)
                 },
             )
         }
 
         composable<Screen.AugmentingPath.Menu> {
             AugmentingMenuScreen(
-                onDrawVisualClick = { navHostController.navigate(Screen.DrawGraph.Visual.Undirected) },
+                onDrawVisualClick = { navHostController.navigate(Screen.DrawGraph.Simple.Visual.Undirected) },
                 onDrawMatrixClick = {
                     navHostController.navigate(Screen.DrawGraph.MatrixBipartite)
                 },
@@ -100,19 +98,6 @@ fun NavGraph(
                 onBack = { navHostController.popBackStack() },
                 onNewGraph = {
                     navHostController.navigate(Screen.AugmentingPath.Menu)
-                },
-            )
-        }
-
-        composable<Screen.DrawGraph.Menu> {
-            GraphDrawingMenu(
-                onBack = { navHostController.popBackStack() },
-                onVisual = { navHostController.navigate(Screen.DrawGraph.Visual.Undirected) },
-                onMatrixBipartite = {
-                    navHostController.navigate(Screen.DrawGraph.MatrixBipartite)
-                },
-                onMatrixBipartiteWeighted = {
-                    navHostController.navigate(Screen.DrawGraph.MatrixBipartiteWeighted)
                 },
             )
         }
@@ -199,16 +184,16 @@ fun NavGraph(
                         navHostController.navigate(Screen.Egervary.RunAlgorithm)
                     },
                 ),
-                MainMenuItem(
-                    algorithmName = "Teszt",
-                    algorithmImage = ImageBitmap(1, 1),
-                    onRunAlgorithm = {
-                        navHostController.navigate(Screen.DrawGraph.MatrixGeneral)
-                    },
-                    onQuiz = {
-                        navHostController.navigate(Screen.DrawGraph.NeighbourList)
-                    },
-                ),
+//                MainMenuItem(
+//                    algorithmName = "Teszt",
+//                    algorithmImage = ImageBitmap(1, 1),
+//                    onRunAlgorithm = {
+//                        navHostController.navigate(Screen.DrawGraph.Simple.Menu)
+//                    },
+//                    onQuiz = {
+//                        navHostController.navigate(Screen.DrawGraph.NeighbourList)
+//                    },
+//                ),
             )
 
             MainMenuScreen(menuItems = menuItems)
@@ -219,7 +204,7 @@ fun NavGraph(
                 graphStorage = graphStorage,
                 onBack = { navHostController.popBackStack() },
                 onNewGraph = {
-                    navHostController.navigate(Screen.DrawGraph.Visual.Menu)
+                    navHostController.navigate(Screen.DrawGraph.Simple.Menu)
                 },
             )
         }
@@ -229,7 +214,7 @@ fun NavGraph(
                 graphStorage = graphStorage,
                 onBack = { navHostController.popBackStack() },
                 onNewGraph = {
-                    navHostController.navigate(Screen.DrawGraph.Visual.Menu)
+                    navHostController.navigate(Screen.DrawGraph.Simple.Menu)
                 },
             )
         }
@@ -239,7 +224,7 @@ fun NavGraph(
                 graphStorage = graphStorage,
                 onBack = { navHostController.popBackStack() },
                 onNewGraph = {
-                    navHostController.navigate(Screen.DrawGraph.Visual.Menu)
+                    navHostController.navigate(Screen.DrawGraph.Simple.Menu)
                 },
             )
         }
@@ -249,7 +234,7 @@ fun NavGraph(
                 graphStorage = graphStorage,
                 onBack = { navHostController.popBackStack() },
                 onNewGraph = {
-                    navHostController.navigate(Screen.DrawGraph.Visual.Menu)
+                    navHostController.navigate(Screen.DrawGraph.Simple.Menu)
                 },
             )
         }
@@ -261,29 +246,31 @@ fun NavGraph(
             )
         }
 
-        composable<Screen.DrawGraph.Visual.Directed> {
+        composable<Screen.DrawGraph.Simple.Visual.Directed> {
             VisualDirectedGraphDrawingScreen(
                 graphStorage = graphStorage,
                 onBack = { navHostController.popBackStack() },
             )
         }
 
-        composable<Screen.DrawGraph.Visual.Menu> {
-            VisualGraphDrawingMenu(
+        composable<Screen.DrawGraph.Simple.Menu> {
+            SimpleGraphDrawingMenu(
                 onBack = { navHostController.popBackStack() },
-                onDirected = { navHostController.navigate(Screen.DrawGraph.Visual.Directed) },
-                onUndirected = { navHostController.navigate(Screen.DrawGraph.Visual.Undirected) },
+                onDirected = { navHostController.navigate(Screen.DrawGraph.Simple.Visual.Directed) },
+                onUndirected = { navHostController.navigate(Screen.DrawGraph.Simple.Visual.Undirected) },
+                onNeighbourList = { navHostController.navigate(Screen.DrawGraph.Simple.NeighbourList) },
+                onAdjacencyMatrix = { navHostController.navigate(Screen.DrawGraph.Simple.Matrix) },
             )
         }
 
-        composable<Screen.DrawGraph.MatrixGeneral> {
+        composable<Screen.DrawGraph.Simple.Matrix> {
             MatrixGraphMakerScreen(
                 graphStorage = graphStorage,
                 onBack = { navHostController.popBackStack() },
             )
         }
 
-        composable<Screen.DrawGraph.NeighbourList> {
+        composable<Screen.DrawGraph.Simple.NeighbourList> {
             NeighbourListGraphMakerScreen(
                 graphStorage = graphStorage,
                 onBack = { navHostController.popBackStack() },

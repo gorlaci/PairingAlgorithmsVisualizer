@@ -6,16 +6,24 @@ object Screen {
 
     object DrawGraph {
 
-        object Visual {
+        object Simple {
 
             @Serializable
             object Menu
 
-            @Serializable
-            object Undirected
+            object Visual {
+                @Serializable
+                object Undirected
+
+                @Serializable
+                object Directed
+            }
 
             @Serializable
-            object Directed
+            object Matrix
+
+            @Serializable
+            object NeighbourList
         }
 
         @Serializable
@@ -23,15 +31,6 @@ object Screen {
 
         @Serializable
         object MatrixBipartiteWeighted
-
-        @Serializable
-        object MatrixGeneral
-
-        @Serializable
-        object NeighbourList
-
-        @Serializable
-        object Menu
     }
 
     object Edmonds {

@@ -33,6 +33,13 @@ sealed class BreadthFirstSearchStepType(
         val vertex: BreadthFirstSearchVertex,
         val neighbour: BreadthFirstSearchVertex,
     ) : BreadthFirstSearchStepType(description)
+
+    class CheckNeighbour(
+        description: String,
+        val vertex: BreadthFirstSearchVertex,
+        val neighbour: BreadthFirstSearchVertex,
+        val connected: Boolean,
+    ) : BreadthFirstSearchStepType(description)
 }
 
 enum class NeighbourStatus {

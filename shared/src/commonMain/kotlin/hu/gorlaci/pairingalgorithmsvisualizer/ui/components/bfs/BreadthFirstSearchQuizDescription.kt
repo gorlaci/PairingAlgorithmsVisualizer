@@ -99,6 +99,21 @@ fun BreadthFirstSearchQuizDescription(
                     }
                 }
             }
+
+            CHECK_NEIGHBOUR -> {
+                Question(
+                    question = "A vizsgált csúcs szomszédja-e az aktív csúcsnak?",
+                    answers = listOf(true, false),
+                    toString = {
+                        if (it) {
+                            "Igen"
+                        } else {
+                            "Nem"
+                        }
+                    },
+                    onAnswer = viewModel::onCheckNeighbourAnswer,
+                )
+            }
         }
     }
 }

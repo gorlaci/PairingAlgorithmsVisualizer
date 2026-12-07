@@ -20,4 +20,8 @@
     <string name="bfs_algorithm">Szélességi bejárás</string>
     <string name="dfs_algorithm">Mélységi bejárás</string>
     <string name="new_graph_button">Új gráf</string>
+    <string name="draw_directed">Irányított rajzolása</string>
+    <string name="draw_undirected">Irányítatlan rajzolása</string>
+    <string name="draw_neighbour_list">Szomszédsági lista</string>
+    <string name="draw_adjacency_matrix">Szomszédsági táblázat</string>
 </resources>

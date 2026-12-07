@@ -10,14 +10,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import hu.gorlaci.pairingalgorithmsvisualizer.ui.components.SimpleTopAppbar
 import org.jetbrains.compose.resources.stringResource
-import pairingalgorithmsvisualizer.shared.generated.resources.Res
-import pairingalgorithmsvisualizer.shared.generated.resources.draw_menu_screen
+import pairingalgorithmsvisualizer.shared.generated.resources.*
 
 @Composable
-fun VisualGraphDrawingMenu(
+fun SimpleGraphDrawingMenu(
     onBack: () -> Unit,
     onDirected: () -> Unit,
     onUndirected: () -> Unit,
+    onNeighbourList: () -> Unit,
+    onAdjacencyMatrix: () -> Unit,
 ) {
     Scaffold(
         topBar = {
@@ -34,13 +35,25 @@ fun VisualGraphDrawingMenu(
             modifier = Modifier.fillMaxSize().padding(paddingValues),
         ) {
             Button(onClick = onDirected) {
-                Text("Irányított")
+                Text(stringResource(Res.string.draw_directed))
             }
 
             Spacer(modifier = Modifier.padding(50.dp))
 
             Button(onClick = onUndirected) {
-                Text("Irányítatlan")
+                Text(stringResource(Res.string.draw_undirected))
+            }
+
+            Spacer(modifier = Modifier.padding(50.dp))
+
+            Button(onClick = onNeighbourList) {
+                Text(stringResource(Res.string.draw_neighbour_list))
+            }
+
+            Spacer(modifier = Modifier.padding(50.dp))
+
+            Button(onClick = onAdjacencyMatrix) {
+                Text(stringResource(Res.string.draw_adjacency_matrix))
             }
         }
     }

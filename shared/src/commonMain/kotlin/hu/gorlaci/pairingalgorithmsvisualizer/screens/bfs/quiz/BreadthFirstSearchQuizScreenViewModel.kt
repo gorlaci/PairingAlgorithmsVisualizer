@@ -97,6 +97,7 @@ class BreadthFirstSearchQuizScreenViewModel(
                     )
                 tree.value = tree.value.changeVertex(possibleQuestion.vertex, highlight = newHighlight)
                 currentGraph.value = currentGraph.value.apply {
+                    this.activeVertex?.let { this.queue.add(0, it) }
                     this.activeVertex = null
                 }
             }
@@ -147,6 +148,10 @@ class BreadthFirstSearchQuizScreenViewModel(
                     }
             }
 
+            is BreadthFirstSearchStepType.CheckNeighbour -> {
+                questionMode.value = QuestionMode.CHECK_NEIGHBOUR
+            }
+
             else -> {}
         }
         setButtons()
@@ -182,6 +187,7 @@ class BreadthFirstSearchQuizScreenViewModel(
         graphicalGraph.value = graphicalGraph.value.changeVertex(question.vertex, highlight = listOf(LIGHT_ORANGE))
         currentGraph.value = currentGraph.value.apply {
             this.activeVertex = this.vertices.find { it.id == question.vertex.id }
+            this.activeVertex?.let { this.queue.remove(it) }
         }
         showAnswer()
     }
@@ -299,6 +305,28 @@ class BreadthFirstSearchQuizScreenViewModel(
         showAnswer()
     }
 
+    fun onCheckNeighbourAnswer(answer: Boolean) {
+        val question = graphicalGraph.value.stepType as BreadthFirstSearchStepType.CheckNeighbour
+        lastAnswer.value =
+            if (answer == question.connected) {
+                Answer.Correct
+            } else {
+                val explanation =
+                    if (question.connected) {
+                        "${withCapitalArticle(
+                            question.neighbour.name,
+                        )} csúcs szomszédja ${withArticle(question.vertex.name)} csúcsnak."
+                    } else {
+                        "${withCapitalArticle(
+                            question.neighbour.name,
+                        )} csúcs nem szomszédja ${withArticle(question.vertex.name)} csúcsnak."
+                    }
+                Answer.Incorrect(explanation)
+            }
+        setGraphicalGraph()
+        showAnswer()
+    }
+
     private fun showAnswer() {
         questionMode.value = QuestionMode.SHOW_ANSWER
         setButtons()
@@ -311,6 +339,7 @@ class BreadthFirstSearchQuizScreenViewModel(
         SELECT_NEIGHBOUR,
         SELECT_NEIGHBOUR_STATUS,
         FILL_TABLE,
+        CHECK_NEIGHBOUR,
     }
 
     val showDialog = mutableStateOf(true)
