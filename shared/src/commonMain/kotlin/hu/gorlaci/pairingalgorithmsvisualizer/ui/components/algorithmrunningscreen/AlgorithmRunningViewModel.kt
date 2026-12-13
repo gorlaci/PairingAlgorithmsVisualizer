@@ -146,4 +146,10 @@ abstract class AlgorithmRunningViewModel<
             selectedVertex = null
         }
     }
+
+    open fun refresh() {
+        selectedGraphIndex.value = 0
+        onGraphSelected(0)
+        inSetup.value = true
+    }
 }

@@ -33,7 +33,7 @@ class InMemoryGraphStorage : GraphStorage {
         }
     }
 
-    override fun storeGraphAtIndex(
+    override fun replaceStoreGraph(
         oldGraph: Graph<out Vertex, out Edge<out Vertex>>,
         graph: Graph<out Vertex, out Edge<out Vertex>>,
     ) {

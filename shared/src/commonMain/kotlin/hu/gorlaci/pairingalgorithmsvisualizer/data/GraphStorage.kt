@@ -24,7 +24,7 @@ interface GraphStorage {
         storeGraph(centerGraph(graph))
     }
 
-    fun storeGraphAtIndex(
+    fun replaceStoreGraph(
         oldGraph: Graph<out Vertex, out Edge<out Vertex>>,
         graph: Graph<out Vertex, out Edge<out Vertex>>,
     )
@@ -33,7 +33,7 @@ interface GraphStorage {
         oldGraph: Graph<out Vertex, out Edge<out Vertex>>,
         newGraph: Graph<out Vertex, out Edge<out Vertex>>,
     ) {
-        storeGraphAtIndex(oldGraph, centerGraph(newGraph))
+        replaceStoreGraph(oldGraph, centerGraph(newGraph))
     }
 
     fun getGraphByName(name: String): Graph<out Vertex, out Edge<out Vertex>>

@@ -23,7 +23,7 @@
     <string name="new_graph_button">Új gráf</string>
     <string name="draw_directed">Irányított rajzolása</string>
     <string name="draw_undirected">Irányítatlan rajzolása</string>
-    <string name="draw_neighbour_list">Szomszédsági lista</string>
-    <string name="draw_adjacency_matrix">Szomszédsági táblázat</string>
+    <string name="draw_neighbour_list">Éllista</string>
+    <string name="draw_adjacency_matrix">Szomszédsossági mátrix</string>
     <string name="edit_graph_screen">Gráf szerkesztése</string>
 </resources>
