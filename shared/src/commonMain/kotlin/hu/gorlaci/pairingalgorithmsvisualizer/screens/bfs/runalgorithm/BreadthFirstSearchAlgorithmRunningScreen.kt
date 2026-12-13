@@ -1,4 +1,4 @@
-package hu.gorlaci.pairingalgorithmsvisualizer.screens.bfs
+package hu.gorlaci.pairingalgorithmsvisualizer.screens.bfs.runalgorithm
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding

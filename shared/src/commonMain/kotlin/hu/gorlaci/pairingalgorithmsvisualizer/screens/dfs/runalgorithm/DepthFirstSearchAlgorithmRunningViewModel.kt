@@ -1,4 +1,4 @@
-package hu.gorlaci.pairingalgorithmsvisualizer.screens.dfs
+package hu.gorlaci.pairingalgorithmsvisualizer.screens.dfs.runalgorithm
 
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.mutableStateOf

@@ -7,9 +7,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import hu.gorlaci.pairingalgorithmsvisualizer.screens.bfs.BreadthFirstSearchAlgorithmRunningViewModel
-import hu.gorlaci.pairingalgorithmsvisualizer.screens.bfs.BreadthFirstSearchAlgorithmRunningViewModel.DataStructure
-import hu.gorlaci.pairingalgorithmsvisualizer.screens.bfs.BreadthFirstSearchAlgorithmRunningViewModel.DisplayMode
+import hu.gorlaci.pairingalgorithmsvisualizer.screens.bfs.runalgorithm.BreadthFirstSearchAlgorithmRunningViewModel
+import hu.gorlaci.pairingalgorithmsvisualizer.screens.bfs.runalgorithm.BreadthFirstSearchAlgorithmRunningViewModel.DataStructure
+import hu.gorlaci.pairingalgorithmsvisualizer.screens.bfs.runalgorithm.BreadthFirstSearchAlgorithmRunningViewModel.DisplayMode
 import hu.gorlaci.pairingalgorithmsvisualizer.ui.components.CrossableText
 import hu.gorlaci.pairingalgorithmsvisualizer.ui.components.graphcanvas.GraphCanvas
 

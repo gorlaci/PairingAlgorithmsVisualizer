@@ -1,4 +1,4 @@
-package hu.gorlaci.pairingalgorithmsvisualizer.screens.dfs
+package hu.gorlaci.pairingalgorithmsvisualizer.screens.dfs.runalgorithm
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.Composable

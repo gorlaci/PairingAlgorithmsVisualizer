@@ -9,7 +9,7 @@ import hu.gorlaci.pairingalgorithmsvisualizer.model.dfs.quiz.DepthFirstSearchSte
 import hu.gorlaci.pairingalgorithmsvisualizer.model.dfs.quiz.NeighbourStatus
 import hu.gorlaci.pairingalgorithmsvisualizer.model.geometry.Vector2D
 import hu.gorlaci.pairingalgorithmsvisualizer.model.quiz.Answer
-import hu.gorlaci.pairingalgorithmsvisualizer.screens.dfs.DepthFirstSearchAlgorithmRunningViewModel
+import hu.gorlaci.pairingalgorithmsvisualizer.screens.dfs.runalgorithm.DepthFirstSearchAlgorithmRunningViewModel
 
 class DepthFirstSearchQuizScreenViewModel(
     graphStorage: GraphStorage,
