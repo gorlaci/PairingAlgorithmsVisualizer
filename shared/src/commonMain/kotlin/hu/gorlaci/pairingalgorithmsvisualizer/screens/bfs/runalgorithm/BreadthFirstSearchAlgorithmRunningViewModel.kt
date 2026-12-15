@@ -75,6 +75,8 @@ open class BreadthFirstSearchAlgorithmRunningViewModel(
         currentGraph.value = bfsSteps.value[0].first
 
         inSetup.value = true
+
+        selectedVertex = null
     }
 
     override fun onRun() {

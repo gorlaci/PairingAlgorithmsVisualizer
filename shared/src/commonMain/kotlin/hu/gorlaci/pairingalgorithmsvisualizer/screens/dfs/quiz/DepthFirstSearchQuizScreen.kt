@@ -108,7 +108,11 @@ fun DepthFirstSearchQuizScreen(
                         Button(
                             onClick = viewModel::onFillTableAnswer,
                         ) {
-                            Text("Kész!")
+                            Row(
+                                horizontalArrangement = Arrangement.Center,
+                            ) {
+                                Text("Kész!")
+                            }
                         }
                     }
                 }
